@@ -213,6 +213,11 @@ h2.big .serif{color:var(--accent)}
 .panel .say{margin-top:18px}
 .pt-note{font-family:var(--mono);font-size:12px;color:var(--grey);margin-top:20px;line-height:1.7}
 .pt-note b{color:var(--accent)}
+.align-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.align-grid div{border-top:1.5px solid rgba(233,216,195,.35);padding-top:14px}
+.align-grid b{display:block;font-size:16px;margin-bottom:6px}
+.align-grid span{color:#e9d8c3;font-size:14.5px;line-height:1.55}
+@media(max-width:820px){.align-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -856,32 +861,37 @@ show('unifirst');
 
 <section class="sec white" id="why" data-step="6" data-label="Why Protective — why hire me">
   <div class="wrap">
-    <p class="step reveal"><b>04</b> Why you · Why me</p>
-    <h2 class="big reveal">Your mission. <span class="serif">My through-line.</span></h2>
-    <p class="lede reveal">Your team is building a modern data platform for underwriting, claims, and business decisions. Here is exactly where my work fits — value by value, responsibility by responsibility.</p>
+    <p class="step reveal"><b>04</b> Protective’s mission · How I align</p>
+    <h2 class="big reveal">Protective’s mission. <span class="serif">How I align with it.</span></h2>
+    <p class="lede reveal">Protective helps people protect their futures. My work protects the decisions behind that promise — here is how I align with your mission, value by value.</p>
 
     <div class="mission reveal">
-      <span class="lab">Your mission</span>
+      <span class="lab">Protective’s mission</span>
       <h3>Help more people achieve the protection and security they deserve — <span class="serif">protecting futures for over 110 years.</span></h3>
       <p>Founded in 1907 in Birmingham, Alabama, and part of the Daiichi Life Group, Protective serves people through life insurance and annuities, asset protection, acquisitions, stable value, and employee benefits. This role sits in P&amp;C Specialty Insurance Technology: building the modern data platform behind underwriting, claims, and business decision-making.</p>
+      <div class="align-grid">
+        <div><b>Protection people deserve</b><span>→ data that is accurate, reliable, and accessible for underwriting and claims decisions</span></div>
+        <div><b>Security built on trust</b><span>→ validation, reconciliation, and exact-match accuracy designed into every pipeline I build</span></div>
+        <div><b>110+ years of promises kept</b><span>→ lineage, documentation, and quality gates, so every number can be traced and defended</span></div>
+      </div>
     </div>
 
     <div class="goal-grid">
       <article class="goal reveal">
-        <span class="lab">What you are building</span>
+        <span class="lab">What the mission needs from data</span>
         <h3>Protection depends on decisions. Decisions depend on data people can trust.</h3>
         <p>An underwriting or claims decision made on late, wrong, or unexplained data isn’t a data problem — it’s a broken promise to a customer. That’s why this team’s platform has to keep data <b>accurate, reliable, and accessible</b>.</p>
       </article>
       <div class="goal-arrow" aria-hidden="true">→</div>
       <article class="goal mine reveal">
-        <span class="lab">My work, so far</span>
+        <span class="lab">How I align</span>
         <h3>Accuracy-critical operational data, with validation designed in.</h3>
         <p>Customs clearance data at DHL held to <b>exact-match accuracy</b>. Invoice and EDW data at UniFirst migrated, modeled, and traced KPI by KPI. Different domain, same standard: <b>the decision can’t be wrong, so the data can’t be either</b>.</p>
       </article>
     </div>
 
     <h3 class="reveal" style="font-size:clamp(26px,4vw,40px);font-weight:880;letter-spacing:-.02em;margin:64px 0 6px">Four values, <span class="serif">four proofs.</span></h3>
-    <p class="lede reveal">Your core values, matched to things I’ve actually done — not adjectives.</p>
+    <p class="lede reveal">Protective’s core values, matched to things I’ve actually done — not adjectives.</p>
     <div class="values-grid">
       <article class="value reveal"><div class="vno">01</div>
         <h3>Do the Right Thing</h3><p class="means">Integrity, even when nobody is watching the pipeline.</p>
