@@ -11,4 +11,4 @@ Live site: https://tanay3004.github.io
 - 12 Power BI KPIs mapped to Fabric dependencies; 5 business dashboards unblocked
 - Azure Databricks / PySpark / Delta Lake pipelines with data validation
 
-Contact: tanaymalviya30@gmail.com · Boston, MA
+Contact: tanaymalviya30@gmail.com
