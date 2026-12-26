@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Tanay Malviya — Data Engineer for decisions that can't be wrong · Protective Life</title>
+<meta name="description" content="Tanay Malviya, Associate Data Engineer — Microsoft Fabric, Power BI, SQL and Python. A portfolio built for Protective Life's P&C Specialty Insurance Technology team: underwriting and claims data people can trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171310;--ink2:#2e211a;--espresso:#2e211a;--espresso2:#3b2a20;
+  --paper:#f6efe6;--cream:#faf5ec;--white:#fffdf8;--grey:#756253;--faint:#efe3d3;
+  --line-l:rgba(111,78,55,.24);--line-d:rgba(250,240,225,.2);
+  --accent:#6f4e37;--accent-deep:#54382a;--accent-bright:#e0be9a;--accent-soft:#f1e4d2;
+  --latte:#c8a88a;--caramel:#b08968;--body:#453a30;
+  --font:"Archivo",system-ui,-apple-system,sans-serif;
+  --serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:linear-gradient(180deg,var(--cream),var(--paper) 320px);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--accent);color:var(--cream)}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;min-height:2.5rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4.5vw,52px)}
+section{position:relative;scroll-margin-top:84px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:-.01em}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chips span{font-size:12.5px;font-weight:650;border:1.5px solid var(--line-l);border-radius:99px;padding:5px 12px;background:var(--white)}
+.dark .chips span,.case.dark .chips span{background:transparent;border-color:rgba(250,240,225,.35);color:var(--cream)}
+.say{border-radius:16px;padding:16px 18px;font-size:15.5px;line-height:1.55;background:var(--espresso);color:var(--cream)}
+.say .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:6px;font-weight:700;color:var(--accent-bright)}
+.say q{font-style:italic;font-weight:550;quotes:"“" "”"}
+.dark .say{background:rgba(250,240,225,.08);border:1px solid var(--line-d)}
+.reveal{transform:translateY(16px);transition:transform .7s ease}
+.reveal.in{transform:none}
+
+/* progress + floating pill nav (reference structure) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:130}
+nav{position:fixed;top:14px;left:0;right:0;z-index:120;pointer-events:none}
+nav .pill{pointer-events:auto;max-width:1060px;margin:0 auto;background:rgba(255,253,248,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--line-l);border-radius:99px;box-shadow:0 18px 44px rgba(46,33,26,.12);
+  display:flex;align-items:center;gap:6px;padding:7px 8px 7px 16px;width:calc(100% - 28px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap;margin-right:8px}
+.logo .box{background:var(--espresso);color:var(--cream);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px}
+.logo b{font-size:14.5px;letter-spacing:.01em;display:block;line-height:1.15}
+.logo small{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);display:block}
+.navlinks{display:flex;gap:2px;margin-left:auto}
+.navlinks a{text-decoration:none;font-size:13.5px;font-weight:650;padding:9px 13px;border-radius:99px;min-height:38px;display:inline-flex;align-items:center}
+.navlinks a:hover{background:var(--espresso);color:var(--cream)}
+#walkBtn{background:var(--accent);color:var(--cream);border:0;border-radius:99px;padding:0 18px;font-weight:800;font-size:13.5px;white-space:nowrap;margin-left:6px}
+#walkBtn:hover{background:#54382a}
+@media(max-width:980px){.navlinks{display:none}#walkBtn{margin-left:auto}}
+@media(max-width:520px){.logo small{display:none}#walkBtn{padding:0 14px;font-size:12.5px}}
+
+/* hero */
+.hero{padding:158px 0 0;overflow:hidden;background:radial-gradient(720px 420px at 88% 6%,rgba(200,168,138,.34),transparent 65%),linear-gradient(180deg,var(--cream),var(--paper))}
+.watermark{position:absolute;top:96px;left:50%;transform:translateX(-50%);font-size:clamp(150px,26vw,380px);font-weight:900;
+  letter-spacing:.02em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(176,137,104,.3);white-space:nowrap;pointer-events:none;user-select:none}
+.hero .wrap{position:relative}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+h1{font-size:clamp(52px,9vw,118px);line-height:.98;font-weight:850;letter-spacing:-.03em;margin:26px 0 0;max-width:980px}
+h1 .serif{display:block;font-size:.92em;color:var(--ink)}
+h1 .serif em{font-style:italic;color:var(--accent)}
+.hero-intro{font-size:clamp(17px,2.2vw,21px);line-height:1.6;color:#453a30;max-width:680px;margin-top:30px;font-weight:500}
+.hero-intro b{color:var(--ink)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;font-weight:750;font-size:15.5px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.btn:hover{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
+.btn.solid{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn svg{width:13px;height:13px;fill:currentColor}
+.statstrip{margin-top:64px;border-top:1.5px solid var(--accent);display:grid;grid-template-columns:repeat(4,1fr)}
+.statstrip div{padding:24px 22px 30px 0;border-right:1px solid var(--line-l)}
+.statstrip div+div{padding-left:22px}
+.statstrip div:last-child{border-right:0}
+.statstrip b{font-size:clamp(34px,4.6vw,56px);font-weight:900;letter-spacing:-.03em;display:block;line-height:1;color:var(--accent)}
+.statstrip b em{font-style:normal;color:#9c7248}
+.statstrip span{color:var(--grey);font-weight:600;font-size:14px;display:block;margin-top:8px;line-height:1.4}
+@media(max-width:760px){.statstrip{grid-template-columns:1fr 1fr}.statstrip div{border-bottom:1px solid var(--line-l);padding:20px 14px 22px 0}.statstrip div:nth-child(odd){padding-left:0}.statstrip div:nth-child(even){padding-left:16px;border-right:0}}
+.marquee{background:var(--espresso);color:var(--cream);overflow:hidden;padding:18px 0}
+.mtrack{display:flex;width:max-content;animation:scroll 48s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.mitem{display:flex;align-items:baseline;gap:12px;padding:0 30px;white-space:nowrap;border-right:1px solid var(--line-d)}
+.mitem b{font-size:26px;font-weight:900;letter-spacing:-.02em}
+.mitem span{font-weight:600;color:#e8dccb;font-size:14.5px}
+.mitem .star{color:var(--accent-bright)}
+
+/* generic sections */
+.sec{padding:clamp(76px,10vw,128px) 0}
+.sec.white{background:#fdf9f1}
+.sec.paper{background:linear-gradient(180deg,var(--paper),#f3e9da)}
+.step{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px;font-weight:700}
+.step::after{content:"";width:52px;height:1.5px;background:var(--caramel)}
+.step b{color:var(--accent)}
+h2.big{font-size:clamp(42px,6.4vw,76px);font-weight:850;line-height:1.02;letter-spacing:-.028em;margin:20px 0 16px}
+h2.big .serif{color:var(--accent)}
+.arch-shell h2.big .serif{color:var(--accent-bright)}
+.lede{font-size:clamp(16.5px,2vw,19.5px);line-height:1.6;max-width:740px;color:#4a3e33;font-weight:500}
+
+/* about + ID card */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(34px,6vw,84px);align-items:start;margin-top:8px}
+@media(max-width:920px){.about-grid{grid-template-columns:1fr}}
+.about-copy p{font-size:clamp(16.5px,2vw,19px);line-height:1.68;color:#3d332b;margin-top:22px;font-weight:500}
+.about-copy p b{color:var(--ink)}
+.about-copy .btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.idzone{position:relative;padding-top:56px}
+.lanyard{position:absolute;top:0;left:50%;transform:translateX(-50%) rotate(4deg);width:44px;height:92px;border-radius:6px;
+  background:repeating-linear-gradient(45deg,#6f4e37 0 8px,#4a3222 8px 16px);z-index:0}
+.lanyard::after{content:"TM";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--espresso);
+  font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px}
+.idwrap{perspective:1400px;width:min(380px,90vw);margin:0 auto;position:relative;z-index:1;transform:rotate(2.5deg)}
+.idcard{position:relative;width:100%;aspect-ratio:5/7.1;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.idwrap:hover .idcard,.idcard.flipped{transform:rotateY(180deg)}
+.idface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;overflow:hidden;
+  background:var(--white);border:1.5px solid var(--line-l);box-shadow:0 34px 70px rgba(46,33,26,.18);display:flex;flex-direction:column}
+.idback{transform:rotateY(180deg);background:linear-gradient(165deg,var(--espresso2),var(--espresso));color:var(--cream)}
+.idhead{background:var(--espresso);color:var(--cream);padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.idhead span{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.idhead .tm{background:var(--cream);color:var(--espresso);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:0}
+.idmono{padding:30px 24px 6px;text-align:center}
+.idmono .ring{width:150px;height:150px;border:2px solid var(--accent);border-radius:50%;margin:0 auto;display:grid;place-items:center;position:relative}
+.idmono .ring::after{content:"";position:absolute;inset:9px;border:1.5px dashed var(--line-l);border-radius:50%}
+.idmono .letters{font-size:64px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.idmono .letters span{color:var(--accent)}
+.idname{text-align:center;padding:20px 24px 4px}
+.idname h3{font-size:29px;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.idname p{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);margin-top:7px}
+.idfacts{margin:auto 24px 0;border-top:1px solid var(--line-l)}
+.idfacts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line-l);font-size:14px}
+.idfacts dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);padding-top:2px}
+.idfacts dd{font-weight:750;text-align:right}
+.idfoot{padding:16px 24px 20px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--grey);display:flex;justify-content:space-between}
+.barcode{height:34px;margin:0 24px;background:repeating-linear-gradient(90deg,var(--espresso) 0 3px,transparent 3px 6px,var(--espresso) 6px 7px,transparent 7px 12px,var(--espresso) 12px 16px,transparent 16px 19px)}
+.idback .inner{padding:28px;display:flex;flex-direction:column;height:100%}
+.idback h3{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-bright)}
+.idback blockquote{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.35;margin:auto 0}
+.idback .qf{border-top:1px solid var(--line-d);padding-top:18px;display:grid;gap:9px;font-size:14.5px}
+.idback .qf div{display:flex;justify-content:space-between;gap:14px}
+.idback .qf span{color:#cbb79e;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding-top:2px}
+.flip-hint{text-align:center;font-family:var(--mono);font-size:11px;color:var(--grey);letter-spacing:.2em;text-transform:uppercase;margin-top:20px}
+
+/* skills */
+.toggle{display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;padding:4px;gap:4px;margin:36px 0 34px;background:var(--white)}
+.toggle button{border:0;background:transparent;border-radius:99px;padding:0 22px;font-weight:750;font-size:14px;color:var(--ink)}
+.toggle button[aria-pressed="true"]{background:var(--espresso);color:var(--cream)}
+.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:820px){.cap-grid{grid-template-columns:1fr}}
+.cap{border:1.5px solid var(--line-l);border-radius:22px;padding:30px;background:var(--white);display:flex;flex-direction:column}
+.cap.featured{background:linear-gradient(160deg,var(--espresso2),var(--espresso));color:var(--cream);border-color:var(--espresso)}
+.cap .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.cap.featured .cat{color:var(--accent-bright)}
+.cap .no{font-family:var(--mono);font-size:13px;color:var(--grey);margin-top:12px}
+.cap .glyph{font-size:20px;margin-top:16px;color:var(--accent)}
+.cap h3{font-size:25px;font-weight:850;letter-spacing:-.015em;margin:10px 0 10px}
+.cap p{line-height:1.6;color:#4a3e33;font-size:15.5px;font-weight:500}
+.cap.featured p{color:#efe3d2}
+.cap .chips{margin-top:20px}
+.cap .practice{margin-top:auto;padding-top:24px}
+.cap .practice a{font-weight:800;font-size:14.5px;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px}
+.cap .practice a:hover{color:var(--accent)}
+.tools-strip{margin-top:18px;border:1.5px dashed rgba(111,78,55,.45);border-radius:18px;padding:20px 24px;background:var(--paper)}
+.tools-strip .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);font-weight:700;display:block;margin-bottom:9px}
+.tools-strip p{font-size:15px;line-height:1.7;color:#4a3e33;font-weight:550}
+
+/* periodic table */
+#periodicView{display:none}
+#periodicView.on{display:block}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{background:var(--white);color:var(--ink);border:1.5px solid var(--line-l);border-radius:99px;padding:0 17px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px}
+.filters button .sw{width:10px;height:10px;border-radius:3px}
+.filters button[aria-pressed="true"]{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+.filters button.core-btn{border-color:var(--accent);color:var(--accent)}
+.filters button.core-btn[aria-pressed="true"]{background:var(--accent);color:var(--cream)}
+.pt-layout{display:grid;grid-template-columns:1.55fr .85fr;gap:26px;align-items:start}
+@media(max-width:980px){.pt-layout{grid-template-columns:1fr}}
+.ptable{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px}
+@media(max-width:520px){.ptable{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
+.tile{position:relative;text-align:left;border-radius:14px;padding:12px;min-height:104px;color:var(--ink);border:1.5px solid #e4d5c3;
+  background:var(--white);transition:transform .2s,opacity .3s,border-color .2s;display:flex;flex-direction:column}
+.tile:hover{transform:translateY(-4px)}
+.tile .no{font-family:var(--mono);font-size:10.5px;color:#7d6752;display:flex;justify-content:space-between}
+.tile .no .cdot{width:9px;height:9px;border-radius:3px}
+.tile .sym{font-size:34px;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-top:2px}
+.tile .nm{font-size:12px;font-weight:650;color:#5c4b3c;line-height:1.25;margin-top:auto}
+.tile[data-cat="core"]{background:linear-gradient(160deg,#7c563e,var(--accent) 55%,#54382a);border-color:var(--accent-deep);color:var(--cream)}
+.tile[data-cat="core"] .sym{color:var(--cream)}
+.tile[data-cat="core"] .nm{color:#f1e4d2}
+.tile[data-cat="core"] .no{color:#e4d5c3}
+.tile[data-cat="core"].sel{border-color:var(--latte);box-shadow:0 0 0 2px var(--latte) inset}
+.tile.dim{opacity:.14;pointer-events:none}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.tile .asterisk{color:var(--accent);font-weight:900}
+.tile[data-cat="core"] .asterisk{color:var(--accent-bright)}
+.panel{position:sticky;top:96px;background:var(--white);border:1.5px solid var(--line-l);border-radius:22px;padding:28px;min-height:340px}
+@media(max-width:980px){.panel{position:static}}
+.panel .ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.panel .psym{font-size:64px;font-weight:900;line-height:.95;letter-spacing:-.03em;color:var(--accent)}
+.panel .pcat{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 11px;border-radius:99px;color:var(--cream);white-space:nowrap;margin-top:8px}
+.panel h3{font-size:26px;font-weight:900;margin-top:10px}
+.panel .row{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-l)}
+.panel .row .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);font-weight:700;display:block;margin-bottom:6px}
+.panel .row p{line-height:1.55;font-size:15.5px;color:#3d332b}
+.panel .proof{font-size:19px;font-weight:850;color:var(--ink)}
+.panel .say{margin-top:18px}
+.pt-note{font-family:var(--mono);font-size:12px;color:var(--grey);margin-top:20px;line-height:1.7}
+.pt-note b{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav aria-label="Portfolio sections">
+  <div class="pill">
+    <a class="logo" href="#top"><span class="box">TM</span><span><b>Tanay Malviya</b><small>Data Engineer · Boston</small></span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#architecture">Architecture</a>
+      <a href="#work">Work</a><a href="#why">Why Protective</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+    <button id="walkBtn" type="button" aria-pressed="false">▶ Walkthrough</button>
+  </div>
+</nav>
+<style>
+/* architecture lab */
+.arch-shell{background:linear-gradient(165deg,var(--espresso2),var(--espresso) 55%);color:var(--cream);border-radius:clamp(24px,4vw,40px);padding:clamp(30px,5vw,60px)}
+.arch-shell .step{color:var(--accent-bright)}.arch-shell .step::after{background:var(--latte)}
+.arch-shell h2.big{color:var(--cream)}
+.arch-shell .lede{color:#e8dccb}
+.stage-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:44px}
+@media(max-width:980px){.stage-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.stage-row{grid-template-columns:repeat(2,1fr)}}
+.stage{text-align:left;background:rgba(250,240,225,.06);color:var(--cream);border:1.5px solid var(--line-d);border-radius:18px;padding:18px;min-height:150px;display:flex;flex-direction:column;transition:background .25s,color .25s,transform .2s}
+.stage:hover{transform:translateY(-3px)}
+.stage .no{font-family:var(--mono);font-size:11px;color:#c4ab8d}
+.stage h3{font-size:18px;font-weight:850;margin:26px 0 7px;letter-spacing:-.01em}
+.stage p{font-size:12.5px;line-height:1.5;color:#cbb79e;font-weight:550}
+.stage[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--latte)}
+.stage[aria-pressed="true"] p{color:#5c4b3c}
+.stage[aria-pressed="true"] .no{color:var(--accent)}
+.inspector{background:var(--white);color:var(--ink);border-radius:22px;padding:clamp(24px,4vw,38px);margin-top:16px}
+.inspector .ilab{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);font-weight:700}
+.inspector h3{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:8px 0 4px}
+.inspector .context{color:var(--accent);font-weight:750;font-size:15px}
+.insp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px;margin-top:28px}
+@media(max-width:760px){.insp-grid{grid-template-columns:1fr}}
+.insp-grid .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;display:block;margin-bottom:8px}
+.insp-grid p{line-height:1.62;color:#453a30;font-size:15.5px;font-weight:500}
+.insp-grid .failure .lab{color:#9c4221}.insp-grid .control .lab{color:var(--accent)}
+
+/* case studies */
+.case{border:1.5px solid var(--line-l);border-radius:24px;background:var(--white);margin-top:18px;overflow:hidden}
+.case.dark{background:linear-gradient(165deg,var(--espresso2),var(--espresso) 60%);color:var(--cream);border-color:var(--espresso)}
+.case-head{width:100%;background:transparent;border:0;color:inherit;text-align:left;display:grid;grid-template-columns:64px 1fr auto auto;gap:18px;align-items:center;padding:26px clamp(20px,4vw,38px)}
+@media(max-width:700px){.case-head{grid-template-columns:44px 1fr auto}.case-head .metric{display:none}}
+.case-head .no{font-family:var(--mono);font-size:13px;color:var(--grey)}
+.case.dark .case-head .no{color:#cbb79e}
+.case-head .where{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;display:block;margin-bottom:6px}
+.case-head h3{font-size:clamp(21px,3.2vw,32px);font-weight:880;letter-spacing:-.02em;line-height:1.12}
+.case-head .metric{text-align:right}
+.case-head .metric b{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-.03em;display:block;line-height:1;color:var(--accent)}
+.case.dark .case-head .metric b{color:var(--cream)}
+.case-head .metric b em{font-style:normal;color:var(--accent)}
+.case.dark .case-head .metric b em{color:var(--accent-bright)}
+.case-head .metric span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.case-head .plus{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:22px;font-weight:600;transition:transform .35s,background .25s,color .25s;flex:none}
+.case.open .plus{transform:rotate(45deg);background:var(--latte);border-color:var(--latte);color:var(--espresso)}
+.case-body{display:none;padding:0 clamp(20px,4vw,38px) clamp(26px,4vw,38px)}
+.case.open .case-body{display:block}
+.flow{display:flex;align-items:stretch;margin:6px 0 30px;flex-wrap:wrap}
+.flow .node{flex:1 1 130px;border:1.5px solid var(--line-l);border-radius:14px;padding:13px 15px;background:var(--paper)}
+.case.dark .flow .node{background:rgba(250,240,225,.07);border-color:var(--line-d)}
+.flow .node .t{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);font-weight:700}
+.flow .node .v{font-weight:800;font-size:15px;margin-top:4px;line-height:1.3}
+.flow .node.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.flow .arr{display:grid;place-items:center;padding:0 7px;color:var(--accent);font-weight:900;font-size:18px}
+@media(max-width:640px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);padding:5px 0}}
+.case-rows{display:grid;gap:0}
+.case-rows .r{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:17px 0;border-top:1px solid var(--line-l)}
+.case.dark .case-rows .r{border-top-color:var(--line-d)}
+@media(max-width:700px){.case-rows .r{grid-template-columns:1fr;gap:7px}}
+.case-rows .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);font-weight:700;padding-top:4px}
+.case-rows p{line-height:1.62;font-size:16px;color:#453a30;font-weight:500;max-width:760px}
+.case.dark .case-rows p{color:#efe3d2}
+.case-rows p b{color:var(--ink)}.case.dark .case-rows p b{color:var(--cream)}
+.case .chips{margin-top:22px}
+.case .say{margin-top:24px}
+.case.dark .say{background:rgba(250,240,225,.08);border:1px solid var(--line-d)}
+
+/* why protective */
+.mission{background:linear-gradient(160deg,var(--espresso2),var(--espresso) 60%);color:var(--cream);border-radius:28px;padding:clamp(30px,5vw,54px);margin-top:44px;position:relative;overflow:hidden}
+.mission::after{content:"1907";position:absolute;right:18px;bottom:-38px;font-size:170px;font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(200,168,138,.38);line-height:1;pointer-events:none}
+.mission .lab{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-bright);font-weight:700}
+.mission h3{font-size:clamp(27px,4.4vw,46px);font-weight:850;line-height:1.14;letter-spacing:-.02em;margin:16px 0;max-width:820px;position:relative;z-index:1}
+.mission h3 .serif{color:var(--accent-bright)}
+.mission p{color:#e8dccb;line-height:1.65;max-width:760px;font-size:16px;position:relative;z-index:1}
+.goal-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:18px}
+@media(max-width:820px){.goal-grid{grid-template-columns:1fr}.goal-arrow{transform:rotate(90deg);justify-self:center}}
+.goal{border:1.5px solid var(--line-l);border-radius:22px;padding:28px;background:var(--white)}
+.goal.mine{background:var(--accent-soft);border-color:rgba(111,78,55,.4)}
+.goal .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);font-weight:700}
+.goal.mine .lab{color:var(--accent)}
+.goal h3{font-size:23px;font-weight:880;letter-spacing:-.015em;margin:12px 0 10px;line-height:1.25}
+.goal p{line-height:1.62;color:#4a3e33;font-size:15.5px;font-weight:500}
+.goal-arrow{display:grid;place-items:center;font-size:30px;color:var(--accent);font-weight:900}
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+@media(max-width:820px){.values-grid{grid-template-columns:1fr}}
+.value{border:1.5px solid var(--line-l);border-radius:22px;padding:28px;background:var(--white)}
+.value .vno{font-size:42px;font-weight:900;color:transparent;-webkit-text-stroke:1.8px var(--accent);line-height:1}
+.value h3{font-size:22px;font-weight:900;margin:16px 0 6px;letter-spacing:-.01em}
+.value .means{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--accent)}
+.value p{line-height:1.62;color:#4a3e33;font-size:15.5px;margin-top:14px;font-weight:500}
+.value p b{color:var(--ink)}
+.jd{margin-top:18px;border:1.5px solid var(--accent);border-radius:24px;background:var(--white);overflow:hidden}
+.jd-head{padding:26px clamp(22px,4vw,36px);border-bottom:1.5px solid var(--accent);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
+.jd-head h3{font-size:clamp(22px,3.4vw,32px);font-weight:900;letter-spacing:-.02em}
+.jd-head a{font-weight:750;font-size:14px;color:var(--accent)}
+.jd-list{list-style:none}
+.jd-list li{display:grid;grid-template-columns:34px 1fr 1.2fr;gap:16px;padding:17px clamp(22px,4vw,36px);border-bottom:1px solid var(--line-l);align-items:baseline}
+.jd-list li:last-child{border-bottom:0}
+@media(max-width:760px){.jd-list li{grid-template-columns:30px 1fr}.jd-list .proof{grid-column:2}}
+.jd-list .tick{width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--cream);display:grid;place-items:center;font-weight:900;font-size:14px}
+.jd-list .need{font-weight:850;font-size:16px}
+.jd-list .proof{color:#4a3e33;line-height:1.55;font-size:15px;font-weight:500}
+.jd-list .proof b{color:var(--ink)}
+.honest{margin-top:18px;border:1.5px dashed rgba(111,78,55,.5);border-radius:18px;padding:22px 26px;line-height:1.65;font-size:15.5px;color:#453a30;font-weight:500;background:var(--paper)}
+.honest b{color:var(--ink)}
+
+/* 30/60/90 */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:900px){.plan-grid{grid-template-columns:1fr}}
+.plan{border:1.5px solid var(--line-l);border-radius:22px;padding:28px;background:var(--white)}
+.plan.mid{background:linear-gradient(165deg,var(--espresso2),var(--espresso));color:var(--cream);border-color:var(--espresso)}
+.plan .days{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.plan.mid .days{color:var(--cream)}
+.plan .days em{font-style:normal;color:var(--accent)}
+.plan.mid .days em{color:var(--accent-bright)}
+.plan h3{font-size:22px;font-weight:900;margin:14px 0 4px}
+.plan .sub{font-family:var(--serif);font-style:italic;color:var(--grey);font-size:16.5px}
+.plan.mid .sub{color:#cbb79e}
+.plan ul{list-style:none;margin-top:20px;display:grid;gap:13px}
+.plan li{line-height:1.55;font-size:15px;color:#4a3e33;font-weight:500;padding-left:22px;position:relative}
+.plan.mid li{color:#efe3d2}
+.plan li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:900}
+.plan.mid li::before{color:var(--accent-bright)}
+.questions{margin-top:18px;background:var(--accent-soft);border:1.5px solid rgba(111,78,55,.35);border-radius:22px;padding:28px}
+.questions h3{font-size:22px;font-weight:900;letter-spacing:-.01em}
+.questions ol{margin:18px 0 0 22px;display:grid;gap:11px;line-height:1.55;font-size:16px;font-weight:550;color:#3b2a20}
+
+/* journey */
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:980px){.chapters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.chapters{grid-template-columns:1fr}}
+.chapter{border:1.5px solid var(--line-l);border-radius:22px;padding:26px;background:var(--white);display:flex;flex-direction:column;min-height:250px}
+.chapter.now{background:linear-gradient(165deg,var(--espresso2),var(--espresso));color:var(--cream);border-color:var(--espresso)}
+.chapter .when{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:700}
+.chapter.now .when{color:var(--accent-bright)}
+.chapter h3{font-size:25px;font-weight:900;letter-spacing:-.015em;margin:16px 0 4px}
+.chapter .role{font-weight:700;color:var(--grey);font-size:14.5px}
+.chapter.now .role{color:#e8dccb}
+.chapter p{line-height:1.6;color:#4a3e33;font-size:15px;margin-top:14px;font-weight:500}
+.chapter.now p{color:#efe3d2}
+.chapter .tag{margin-top:auto;padding-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.chapter.now .tag{color:var(--accent-bright)}
+.cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+@media(max-width:900px){.cred-grid{grid-template-columns:1fr}}
+.cred{border-top:3px solid var(--accent);padding:24px 4px 0}
+.cred .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.cred h3{font-size:21px;font-weight:900;margin:10px 0 6px;line-height:1.25}
+.cred p{color:var(--grey);line-height:1.55;font-size:15px;font-weight:550}
+
+/* contact */
+.closing{background:linear-gradient(165deg,var(--espresso2),var(--espresso) 60%);color:var(--cream);border-radius:clamp(24px,4vw,40px);padding:clamp(36px,6vw,68px);text-align:center;position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(200,168,138,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(200,168,138,.12) 1px,transparent 1px);background-size:64px 64px}
+.closing>*{position:relative}
+.closing h2{font-size:clamp(34px,5.6vw,62px);font-weight:870;line-height:1.05;letter-spacing:-.025em}
+.closing h2 .serif{color:var(--accent-bright)}
+.closing p{color:#e8dccb;margin:20px auto 0;max-width:640px;line-height:1.65;font-size:16.5px}
+.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.contact a{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;font-weight:800;font-size:15px}
+.contact a.primary{background:var(--latte);color:var(--espresso)}
+.contact a.primary:hover{background:#dcbf9f}
+.contact a.ghost{border:1.5px solid rgba(250,240,225,.45);color:var(--cream)}
+.contact a.ghost:hover{border-color:var(--cream);background:rgba(250,240,225,.07)}
+.contact svg{width:17px;height:17px;fill:currentColor}
+footer{padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--grey);letter-spacing:.05em}
+
+/* walkthrough */
+#walkbar{position:fixed;left:50%;transform:translate(-50%,150%);bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:140;background:var(--cream);color:var(--espresso);border:1px solid var(--line-l);border-radius:99px;box-shadow:0 24px 60px rgba(46,33,26,.3);
+  display:flex;align-items:center;gap:6px;padding:8px;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+#walkbar.on{transform:translate(-50%,0)}
+#walkbar button{border:0;border-radius:99px;font-weight:800;font-size:14px;padding:0 18px;background:var(--espresso);color:var(--cream)}
+#walkbar button.ghostb{background:transparent;color:var(--ink);border:1.5px solid var(--line-l)}
+#walkbar button:disabled{opacity:.35}
+#walkbar .wlabel{font-family:var(--mono);font-size:12px;font-weight:700;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#walkbar .wlabel b{color:var(--accent)}
+.wdots{display:flex;gap:5px;padding:0 4px}
+.wdots i{width:8px;height:8px;border-radius:50%;background:#e4d5c3;display:block}
+.wdots i.on{background:var(--accent)}
+@media(max-width:640px){#walkbar .wdots{display:none}#walkbar button{padding:0 13px}}
+body.walking section.current{box-shadow:inset 0 0 0 3px var(--accent)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{transform:none}.mtrack{animation:none;flex-wrap:wrap;width:auto}
+}
+@media print{
+  nav,#walkbar,#progress,.toggle,.filters,.flip-hint,.marquee{display:none!important}
+  .case-body{display:block!important}#periodicView{display:block!important}
+  .hero{padding-top:40px}.reveal{transform:none}section{break-inside:avoid-page}
+}
+</style>
+
+
+<style>
+/* experience flows + charts */
+.flow .node{font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0}
+.flow .node:hover,.flow .node.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.flow .node .v{font-size:16px}
+.flow-note{margin:-16px 0 26px;padding:13px 17px;border-radius:13px;background:var(--accent-soft);color:#3b2a20;font-size:15px;line-height:1.55;font-weight:600}
+.case.dark .flow-note{background:rgba(250,240,225,.1);color:var(--cream)}
+.flow-note b{color:var(--accent)} .case.dark .flow-note b{color:var(--accent-bright)}
+.chart{border:1.5px solid var(--line-l);border-radius:18px;padding:22px clamp(16px,3vw,26px);margin:0 0 28px;background:var(--cream)}
+.case.dark .chart{background:rgba(250,240,225,.06);border-color:var(--line-d)}
+.chart h4{font-size:17px;font-weight:900;letter-spacing:-.01em}
+.chart .csub{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin:5px 0 18px;line-height:1.6}
+.case.dark .chart .csub{color:#cbb79e}
+.bar-row{display:grid;grid-template-columns:190px 1fr 52px;gap:14px;align-items:center;margin-top:11px}
+.bar-row .bl{font-size:14px;font-weight:700;line-height:1.3}
+.bar-track{height:22px;border-radius:7px;background:#eadbc8;overflow:hidden}
+.case.dark .bar-track{background:rgba(250,240,225,.14)}
+.bar-fill{height:100%;border-radius:7px;background:linear-gradient(90deg,var(--caramel),var(--accent))}
+.bar-fill.before{background:#cbb79e}
+.bar-row .bv{font-family:var(--mono);font-weight:700;font-size:14px;text-align:right}
+@media(max-width:640px){.bar-row{grid-template-columns:104px 1fr 42px;gap:9px}.bar-row .bl{font-size:12.5px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin-top:18px}
+.tile2{border:1.5px solid var(--line-l);border-radius:15px;padding:16px;background:var(--white)}
+.case.dark .tile2{background:rgba(250,240,225,.07);border-color:var(--line-d)}
+.tile2 b{font-size:clamp(24px,3.4vw,34px);font-weight:900;letter-spacing:-.025em;display:block;line-height:1.05;color:var(--accent)}
+.case.dark .tile2 b{color:var(--accent-bright)}
+.tile2 span{font-size:13px;font-weight:650;color:var(--grey);display:block;margin-top:6px;line-height:1.4}
+.case.dark .tile2 span{color:#e8dccb}
+</style>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" data-step="1" data-label="Hero — decisions that can't be wrong">
+  <div class="watermark" aria-hidden="true">TANAY</div>
+  <div class="wrap">
+    <p class="eyebrow"><i></i> Fabric · Power BI · SQL · Python <span aria-hidden="true">—</span> for Protective Life</p>
+    <h1>Data Engineer <span class="serif">for decisions that <em>can’t be wrong.</em></span></h1>
+    <p class="hero-intro">I’m <b>Tanay Malviya</b>, a Boston-based data engineer. I migrated <b>16B+ rows to Microsoft Fabric</b>, built a <b>3.77B-row fact pipeline</b>, and now run accuracy-critical customs pipelines at DHL — the same discipline underwriting and claims data demands.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#work">Explore selected work →</a>
+      <a class="btn" href="#why">Why Protective, why me</a>
+      <button class="btn" id="playBtn" type="button" aria-label="Play spoken intro">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="playLab">Play intro</span>
+      </button>
+    </div>
+    <div class="statstrip" aria-label="Headline proof">
+      <div><b>16B<em>+</em></b><span>rows migrated to Microsoft Fabric at UniFirst</span></div>
+      <div><b>3.77B</b><span>rows in one fact pipeline — FactInvoiceLine</span></div>
+      <div><b>60<em>%</em></b><span>faster pipelines after the Fabric migration</span></div>
+      <div><b>12 <em>KPIs</em></b><span>mapped · 5 Power BI dashboards unblocked</span></div>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Achievement highlights"><div class="mtrack" id="mtrack"></div></div>
+</section>
+
+<!-- ============ 01 ABOUT ============ -->
+<section class="sec white" id="about" data-step="2" data-label="About — hi, I'm Tanay">
+  <div class="wrap">
+    <p class="step reveal"><b>01</b> About</p>
+    <div class="about-grid">
+      <div class="about-copy">
+        <h2 class="big reveal">Hi, I’m <span class="serif">Tanay.</span></h2>
+        <p class="reveal">I work on the problems that sit between raw data and decisions that can’t be wrong: an enterprise warehouse split across SQL Server and SSIS, invoice data buried in AS/400 and Oracle ERP, customs records where one wrong field has real consequences.</p>
+        <p class="reveal">What’s distinctive about my approach is that <b>quality, validation, and lineage get designed in from the start</b> — not bolted on after something breaks. I profile before I model, validate before I publish, and document so the next engineer never has to guess. I’m problem-first: the stack matters, but the decision the data feeds matters more.</p>
+        <p class="reveal">That is exactly why Protective’s P&amp;C Specialty Insurance Technology team caught my attention. Underwriting and claims decisions protect people’s futures — and they are only as good as the data platform underneath them. I want to help build that platform, on the Fabric and Power BI stack I already ship on, learning the insurance domain from your senior engineers.</p>
+        <div class="btnrow reveal">
+          <a class="btn" href="mailto:tanaymalviya30@gmail.com">Email me →</a>
+          <a class="btn" href="#work">See the work ↓</a>
+        </div>
+        <div class="say reveal" style="margin-top:30px"><span class="lab">Say this · the 20-second intro</span>
+          <q>I’m Tanay, a data engineer in Boston. I migrated 16 billion rows to Microsoft Fabric at UniFirst and now build accuracy-critical pipelines at DHL. I’m excited about Protective because underwriting and claims data has to be exactly right — that’s the kind of data I’ve built my career on.</q></div>
+      </div>
+      <div class="idzone reveal">
+        <div class="lanyard" aria-hidden="true"></div>
+        <div class="idwrap">
+          <div class="idcard" id="idcard" role="button" tabindex="0" aria-label="Tanay Malviya developer ID card. Activate to flip for quick facts.">
+            <div class="idface">
+              <div class="idhead"><span>Developer ID</span><span class="tm">TM</span></div>
+              <div class="idmono"><div class="ring"><div class="letters">T<span>M</span></div></div></div>
+              <div class="idname"><h3>Tanay Malviya</h3><p>Associate Data Engineer</p></div>
+              <dl class="idfacts">
+                <div><dt>Based in</dt><dd>Boston, MA</dd></div>
+                <div><dt>Role</dt><dd>Data Engineer</dd></div>
+                <div><dt>Stack</dt><dd>Fabric · Power BI · SQL · Python</dd></div>
+                <div><dt>Focus</dt><dd>Data people can trust</dd></div>
+              </dl>
+              <div class="barcode" aria-hidden="true" style="margin-top:18px"></div>
+              <div class="idfoot"><span>Protective Life</span><span>Interview · 2026</span></div>
+            </div>
+            <div class="idface idback" aria-hidden="true">
+              <div class="inner">
+                <h3>Quick facts</h3>
+                <blockquote>“I build the pipelines behind decisions — and I validate them like the decision depends on it. Because it does.”</blockquote>
+                <div class="qf">
+                  <div><span>Based in</span><b>Boston, MA</b></div>
+                  <div><span>Role</span><b>Associate Data Engineer</b></div>
+                  <div><span>Stack</span><b>Fabric · Power BI · SQL · Python</b></div>
+                  <div><span>Focus</span><b>Underwriting &amp; claims data</b></div>
+                  <div><span>Fit</span><b>Remote · Northeast offsites</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="flip-hint">Tap to flip ↻</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 SKILLS ============ -->
+<section class="sec paper" id="skills" data-step="3" data-label="Skills — in plain language">
+  <div class="wrap">
+    <p class="step reveal"><b>02</b> Skills</p>
+    <h2 class="big reveal">Skills, <span class="serif">in plain language.</span></h2>
+    <p class="lede reveal">Organized by what I do, not just what I’ve touched. Each capability links to the case study where it was used. Prefer the interactive view? Switch to the periodic table — and hit <b>Protective core</b> to light up only what this role asks for.</p>
+
+    <div class="toggle" role="group" aria-label="Skills view">
+      <button type="button" id="viewPlain" aria-pressed="true">Plain list</button>
+      <button type="button" id="viewPeriodic" aria-pressed="false">Periodic table</button>
+    </div>
+
+    <div id="plainView">
+      <div class="cap-grid">
+        <article class="cap featured reveal">
+          <span class="cat">Technical capability</span><span class="no">01</span><span class="glyph" aria-hidden="true">●</span>
+          <h3>Data engineering</h3>
+          <p>Pipelines teams can trust: incremental ETL/ELT with watermarks and SCD handling, orchestration, and performance work on billion-row tables — never a blind full reload.</p>
+          <div class="chips"><span>Python</span><span>SQL</span><span>PySpark</span><span>ETL/ELT</span><span>Airflow</span><span>CDC</span></div>
+          <div class="practice"><a href="#case-fact">See it in practice →</a></div>
+        </article>
+        <article class="cap reveal">
+          <span class="cat">Technical capability</span><span class="no">02</span><span class="glyph" aria-hidden="true">◆</span>
+          <h3>Microsoft data platform</h3>
+          <p>Fabric Lakehouse and OneLake in production: migrating a legacy EDW, rebuilding dimension pipelines, and promoting work dev-to-test with Git CI/CD.</p>
+          <div class="chips"><span>Microsoft Fabric</span><span>OneLake</span><span>Lakehouse</span><span>Azure Databricks</span><span>Delta Lake</span><span>Git CI/CD</span></div>
+          <div class="practice"><a href="#case-fabric">See it in practice →</a></div>
+        </article>
+        <article class="cap reveal">
+          <span class="cat">Technical capability</span><span class="no">03</span><span class="glyph" aria-hidden="true">▲</span>
+          <h3>Power BI &amp; data quality</h3>
+          <p>The reporting layer, made trustworthy: KPI lineage traced back to Fabric dependencies, row-level security reviewed before release, and validation held to exact-match accuracy.</p>
+          <div class="chips"><span>Power BI</span><span>DAX</span><span>Row-Level Security</span><span>Data Validation</span><span>KPI lineage</span></div>
+          <div class="practice"><a href="#case-powerbi">See it in practice →</a></div>
+        </article>
+        <article class="cap reveal">
+          <span class="cat">Domain knowledge</span><span class="no">04</span><span class="glyph" aria-hidden="true">◎</span>
+          <h3>Accuracy-critical operations data</h3>
+          <p>Customs clearance at DHL, invoice and EDW data at UniFirst — operational data where a wrong number stops real work. That discipline is what I bring to underwriting and claims.</p>
+          <div class="chips"><span>Customs data</span><span>Invoice data</span><span>EDW migration</span><span>Reconciliation</span><span>Documentation</span></div>
+          <div class="practice"><a href="#case-dhl">See it in practice →</a></div>
+        </article>
+      </div>
+      <div class="tools-strip reveal">
+        <span class="lab">Tools</span>
+        <p>Microsoft Fabric · Power BI · SQL (T-SQL, Spark SQL) · Python · PySpark · Azure Databricks · Delta Lake · OneLake · SQL Server · SSIS · Airflow · Snowflake · PostgreSQL · MySQL · dbt · Kafka · Git CI/CD · Azure Data Factory* · Semantic Models*</p>
+        <p style="margin-top:8px;font-size:13.5px;color:var(--grey)">* Working knowledge in my stack — my deepest hands-on proof is Fabric pipelines + Power BI reporting, and I’ll say exactly that if asked.</p>
+      </div>
+    </div>
+
+    <div id="periodicView">
+      <div class="filters" id="filters" role="group" aria-label="Filter skills by category"></div>
+      <div class="pt-layout">
+        <div>
+          <div class="ptable" id="ptable" role="listbox" aria-label="Skills periodic table"></div>
+          <p class="pt-note">* Azure Data Factory and Power BI Semantic Models are in my stack as <b>working knowledge</b> — my deepest hands-on proof is Fabric pipelines + Power BI reporting.</p>
+        </div>
+        <aside class="panel" id="panel" aria-live="polite"></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02B ARCHITECTURE LAB ============ -->
+<section class="sec white" id="architecture" data-step="4" data-label="Architecture Lab — how I think">
+  <div class="wrap">
+    <div class="arch-shell reveal">
+      <p class="step"><b>02B</b> Architecture Lab</p>
+      <h2 class="big">How I think about <span class="serif">a data platform.</span></h2>
+      <p class="lede">The journey I’d want Protective’s underwriting and claims data to take: sources → ingestion → governed storage → transformation → quality → analytics. Tap any stage to inspect the decision behind it. <span style="color:#c4ab8d">(Source systems shown are illustrative.)</span></p>
+      <div class="stage-row" id="stageRow" role="group" aria-label="Data platform stages"></div>
+      <div class="inspector" id="inspector" aria-live="polite"></div>
+      <div class="say" style="margin-top:20px"><span class="lab">Say this</span>
+        <q>However the platform is built today, my instincts are the same: land data safely, load incrementally, govern who sees which rows, validate before publishing, and trace every KPI back to its source.</q></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 WORK ============ -->
+<section class="sec paper" id="work" data-step="5" data-label="Work — things I've built">
+  <div class="wrap">
+    <p class="step reveal"><b>03</b> Work</p>
+    <h2 class="big reveal">Things I’ve <span class="serif">built.</span></h2>
+    <p class="lede reveal">Eight production stories, each opening its full shape: problem, context, my contribution, design decisions, results — plus the 30-second version I’ll say out loud.</p>
+
+    <article class="case dark open reveal" id="case-fabric">
+      <button class="case-head" type="button" aria-expanded="true">
+        <span class="no">01</span>
+        <span><span class="where">UniFirst · Headline</span><h3>The Fabric migration: 16B+ rows off SQL Server / SSIS</h3></span>
+        <span class="metric"><b>16B<em>+</em></b><span>rows migrated</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="UniFirst migration flow: SQL Server and SSIS to Fabric Lakehouse to Power BI"><button type="button" class="node" data-tip="50+ EDW tables and 16B+ rows lived on SQL Server, loaded by SSIS packages I audited before cutover."><span class="t">Source</span><span class="v" style="display:block">SQL Server + SSIS</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="I personally rebuilt 5–8 dimension pipelines in Spark SQL for the Fabric estate."><span class="t">Transform</span><span class="v" style="display:block">Spark SQL dimension pipelines</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Migrated tables landed in a governed Fabric Lakehouse on OneLake, documented for onboarding."><span class="t">Platform</span><span class="v" style="display:block">Fabric Lakehouse · OneLake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Curated warehouse layer on Fabric for reporting-ready tables."><span class="t">Warehouse</span><span class="v" style="display:block">Fabric Warehouse</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Reporting moved onto Fabric — pipelines ran 60% faster."><span class="t">Decision</span><span class="v" style="display:block">Power BI</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> SQL Server / SSIS → Spark SQL dimensions → Fabric Lakehouse → Warehouse → Power BI.</p><div class="chart"><h4>Migration impact — indexed runtime</h4><p class="csub">Indexed: Before = 100 · lower is faster · 60% faster after migration</p><div class="bar-row"><span class="bl">Before · SQL Server / SSIS</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">After · Microsoft Fabric</span><span class="bar-track"><span class="bar-fill" style="display:block;width:40%"></span></span><span class="bv">40</span></div><div class="tiles"><div class="tile2"><b>16B+</b><span>rows migrated</span></div><div class="tile2"><b>50+</b><span>EDW tables migrated</span></div><div class="tile2"><b>5–8</b><span>dimension pipelines rebuilt by me</span></div><div class="tile2"><b>60%</b><span>faster pipelines</span></div></div></div>
+        <div class="case-rows">
+          <div class="r"><span class="lab">Problem</span><p>The enterprise data warehouse lived on SQL Server and SSIS — <b>50+ tables</b> reporting depended on, on a platform the business was moving away from.</p></div>
+          <div class="r"><span class="lab">Context</span><p>A migration team moving the EDW onto Microsoft Fabric, with business reporting that could not pause while we rebuilt underneath it.</p></div>
+          <div class="r"><span class="lab">My contribution</span><p>Migrated <b>50+ EDW tables and 16B+ rows</b> into a Fabric Lakehouse, rebuilt <b>5–8 dimension pipelines</b>, set up <b>Git CI/CD</b> promotion from dev to test, and wrote the OneLake documentation.</p></div>
+          <div class="r"><span class="lab">Design decisions</span><p>Audit the legacy SSIS packages before cutover rather than trusting them — that audit <b>flagged 2 blocked loads</b> and prevented a production failure. Document entities as we landed them, not after.</p></div>
+          <div class="r"><span class="lab">Results</span><p>Pipelines ran <b>60% faster</b>, reporting moved onto Fabric, and my OneLake documentation became the team’s onboarding reference.</p></div>
+        </div>
+        <div class="chips"><span>Microsoft Fabric</span><span>OneLake</span><span>SQL Server</span><span>SSIS</span><span>Git CI/CD</span><span>Power BI</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span>
+          <q>At UniFirst I migrated over 16 billion rows and 50-plus tables from SQL Server and SSIS into a Microsoft Fabric Lakehouse. I rebuilt the dimension pipelines, set up Git CI/CD from dev to test, and pipelines came out about 60% faster. That is the same Fabric foundation Protective is building on.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-fact">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">02</span>
+        <span><span class="where">UniFirst</span><h3>FactInvoiceLine: a 3.77B-row fact pipeline</h3></span>
+        <span class="metric"><b>3.77B</b><span>rows · one fact table</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="FactInvoiceLine flow: AS/400 and Oracle ERP to Fabric fact table to reporting"><button type="button" class="node" data-tip="Invoice-line data sat across legacy AS/400 and Oracle ERP systems."><span class="t">Source</span><span class="v" style="display:block">AS/400 + Oracle ERP</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Watermark-based incremental loads move only what changed; SCD Type 1/2 keeps history correct."><span class="t">Pipeline</span><span class="v" style="display:block">Incremental loads · watermarks · SCD 1/2</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="One fact table in Fabric holding 3.77 billion invoice lines."><span class="t">Model</span><span class="v" style="display:block">FactInvoiceLine · 3.77B rows</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Reporting on a fact table that stays correct as source records change."><span class="t">Decision</span><span class="v" style="display:block">Invoice reporting</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Profile first (211 tables / 3.7 TB), then load incrementally by watermark.</p><div class="chart"><h4>FactInvoiceLine impact — indexed runtime</h4><p class="csub">Indexed: Before = 100 · lower is faster · ~40% faster after redesign</p><div class="bar-row"><span class="bl">Before · full reloads</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">After · watermark incremental</span><span class="bar-track"><span class="bar-fill" style="display:block;width:60%"></span></span><span class="bv">60</span></div><div class="tiles"><div class="tile2"><b>211</b><span>tables profiled first</span></div><div class="tile2"><b>3.7 TB</b><span>source estate profiled</span></div><div class="tile2"><b>3.77B</b><span>rows in the fact table</span></div><div class="tile2"><b>~40%</b><span>faster pipeline</span></div></div></div>
+        <div class="case-rows">
+          <div class="r"><span class="lab">Problem</span><p>Invoice-line data sat across legacy <b>AS/400 and Oracle ERP</b> systems, and full reloads of billions of rows were too slow to run.</p></div>
+          <div class="r"><span class="lab">Context</span><p>Legacy sources, changing history, and a fact table that had to stay correct as source records were updated — not just appended.</p></div>
+          <div class="r"><span class="lab">My contribution</span><p>Profiled <b>211 tables / 3.7TB</b> first, then designed FactInvoiceLine with <b>watermark-based incremental loads</b> and <b>SCD Type 1/2</b> history handling.</p></div>
+          <div class="r"><span class="lab">Design decisions</span><p>Profile before modeling — know the data’s real shape and volume before choosing keys and load patterns. Incremental by watermark so every run is restartable and auditable.</p></div>
+          <div class="r"><span class="lab">Results</span><p>A <b>3.77B-row</b> fact pipeline running about <b>40% faster</b>.</p></div>
+        </div>
+        <div class="chips"><span>Microsoft Fabric</span><span>Data Modeling</span><span>SCD Type 1/2</span><span>Watermarks</span><span>AS/400</span><span>Oracle ERP</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span>
+          <q>For invoice data I profiled 211 tables, about 3.7 terabytes, then designed a 3.77-billion-row fact table in Fabric with watermark incremental loads and SCD handling. It ran roughly 40% faster.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-dhl">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">03</span>
+        <span><span class="where">DHL Express · Current</span><h3>Customs data platform on Azure Databricks</h3></span>
+        <span class="metric"><b>Hourly</b><span>incremental loads</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="DHL flow: Azure Data Lake to Databricks to validation to Power BI"><button type="button" class="node" data-tip="Shipment tracking and commercial invoice data landing in Azure Data Lake."><span class="t">Source</span><span class="v" style="display:block">Azure Data Lake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Hourly incremental loads with historical backfill, on Azure Databricks with PySpark and Delta Lake."><span class="t">Pipeline</span><span class="v" style="display:block">Databricks · PySpark + Delta Lake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Python automation with Azure AI Document Intelligence extracts commercial invoice fields."><span class="t">Extraction</span><span class="v" style="display:block">Python + Azure AI Document Intelligence</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Field-level discrepancy tracking held to exact-match accuracy — mismatches flagged, not published."><span class="t">Quality</span><span class="v" style="display:block">Validation workflows</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Four curated Databricks SQL datasets, validated before use."><span class="t">Datasets</span><span class="v" style="display:block">4 Databricks SQL datasets</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Customs clearance times and bottlenecks made visible in Power BI."><span class="t">Decision</span><span class="v" style="display:block">Power BI</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Hourly and exact-match: customs data is validated before anyone decides on it.</p><div class="chart"><h4>DHL platform at a glance</h4><p class="csub">Production facts from my current role</p><div class="tiles"><div class="tile2"><b>Hourly</b><span>incremental loads + historical backfill</span></div><div class="tile2"><b>4</b><span>Databricks SQL datasets for Power BI</span></div><div class="tile2"><b>Exact-match</b><span>validation accuracy bar</span></div><div class="tile2"><b>Customs</b><span>clearance times &amp; bottlenecks in Power BI</span></div></div></div>
+        <div class="case-rows">
+          <div class="r"><span class="lab">Problem</span><p>Customs and invoice data is <b>accuracy-critical</b> — a wrong number has operational and compliance consequences, and it arrives continuously.</p></div>
+          <div class="r"><span class="lab">Context</span><p>Global logistics, hourly data movement, and stakeholders who act on the numbers the same day they land.</p></div>
+          <div class="r"><span class="lab">My contribution</span><p>Built <b>hourly incremental pipelines</b> in Azure Databricks with PySpark and Delta, automated <b>invoice extraction</b> in Python, and put validation workflows on every load.</p></div>
+          <div class="r"><span class="lab">Design decisions</span><p>Field-level discrepancy tracking with <b>exact-match accuracy</b> as the bar — flag and quarantine mismatches instead of silently publishing them.</p></div>
+          <div class="r"><span class="lab">Results</span><p>Four curated <b>Databricks SQL datasets</b> feeding Power BI, validated to exact-match accuracy before anyone decisions on them.</p></div>
+        </div>
+        <div class="chips"><span>Azure Databricks</span><span>PySpark</span><span>Delta Lake</span><span>Python</span><span>Spark SQL</span><span>Power BI</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span>
+          <q>At DHL I build hourly incremental pipelines on Azure Databricks with PySpark and Delta for customs data, where accuracy is non-negotiable. I automated invoice extraction and validate every load to exact-match accuracy before it reaches Power BI. Underwriting and claims data needs that same discipline.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-powerbi">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">04</span>
+        <span><span class="where">UniFirst</span><h3>Power BI KPI mapping — and the RLS gap I caught</h3></span>
+        <span class="metric"><b>12 <em>KPIs</em></b><span>5 dashboards unblocked</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="Power BI flow: Fabric dependencies to KPI definitions to secured dashboards"><button type="button" class="node" data-tip="Traced which Fabric tables fed which KPIs after the migration."><span class="t">Trace</span><span class="v" style="display:block">Fabric table dependencies</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Mapped 12 KPIs to their Fabric dependencies with documented lineage."><span class="t">Map</span><span class="v" style="display:block">12 KPI definitions</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Reviewed who could see which rows — and caught an RLS gap before release."><span class="t">Secure</span><span class="v" style="display:block">Row-level security review</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="All 5 blocked dashboards unblocked and released with lineage documented."><span class="t">Decision</span><span class="v" style="display:block">5 Power BI dashboards</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> A dashboard is not done until every number traces to its source and its audience.</p><div class="chart"><h4>Reporting trust — by the numbers</h4><p class="csub">UniFirst Power BI release</p><div class="tiles"><div class="tile2"><b>12</b><span>KPIs mapped to Fabric dependencies</span></div><div class="tile2"><b>5</b><span>dashboards unblocked</span></div><div class="tile2"><b>14</b><span>data issues resolved</span></div><div class="tile2"><b>1 RLS gap</b><span>caught before release</span></div></div></div>
+        <div class="case-rows">
+          <div class="r"><span class="lab">Problem</span><p>After the migration, nobody could say with confidence which Fabric tables fed which KPIs — so <b>5 dashboards were blocked</b> from release.</p></div>
+          <div class="r"><span class="lab">Context</span><p>Business stakeholders waiting on reporting, and a new platform whose lineage lived in people’s heads instead of documentation.</p></div>
+          <div class="r"><span class="lab">My contribution</span><p>Traced and mapped <b>12 KPIs</b> to their Fabric dependencies, then reviewed security on the reporting layer and found a <b>row-level security gap</b>.</p></div>
+          <div class="r"><span class="lab">Design decisions</span><p>Treat lineage and access as part of the deliverable, not paperwork after it — a dashboard isn’t done until you can say where every number came from and who can see it.</p></div>
+          <div class="r"><span class="lab">Results</span><p>All <b>5 dashboards unblocked</b> with documented lineage — and the RLS gap fixed before the wrong people could see the wrong rows.</p></div>
+        </div>
+        <div class="chips"><span>Power BI</span><span>DAX</span><span>Row-Level Security</span><span>KPI lineage</span><span>Microsoft Fabric</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span>
+          <q>After the Fabric migration I mapped 12 KPIs back to their Fabric dependencies, which unblocked 5 Power BI dashboards. While doing that I found a row-level security gap and got it fixed before release. In insurance, who can see which rows matters just as much.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-accenture">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">05</span>
+        <span><span class="where">Accenture</span><h3>5M+ records a day, 55% faster — Ace Award</h3></span>
+        <span class="metric"><b>5M<em>+</em></b><span>records / day</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="Accenture flow: client sources to Airflow and Databricks to Redshift"><button type="button" class="node" data-tip="Operational client data arriving for daily processing."><span class="t">Source</span><span class="v" style="display:block">Client source systems</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Apache Airflow orchestration with Docker-based ingestion moving 5M+ records a day."><span class="t">Ingestion</span><span class="v" style="display:block">Airflow + Docker · 5M+ records/day</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="PySpark and Spark SQL models on Databricks with Delta Lake."><span class="t">Transform</span><span class="v" style="display:block">Databricks PySpark / Spark SQL + Delta</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Curated data loaded into Redshift for business reporting."><span class="t">Warehouse</span><span class="v" style="display:block">Amazon Redshift</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="IAM access control and S3 encryption protecting 50 TB+ of data."><span class="t">Security</span><span class="v" style="display:block">AWS IAM + S3 encryption</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Optimize the whole path — ingestion, processing, and orchestration together.</p><div class="chart"><h4>Accenture impact — indexed</h4><p class="csub">Indexed: Before = 100 · lower is better</p><div class="bar-row"><span class="bl">Processing time · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Processing time · after (55% faster)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:45%"></span></span><span class="bv">45</span></div><div class="bar-row"><span class="bl">Manual effort · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Manual effort · after (40% cut)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:60%"></span></span><span class="bv">60</span></div><div class="tiles"><div class="tile2"><b>+35%</b><span>data consistency</span></div><div class="tile2"><b>2 days → hours</b><span>deployment time</span></div><div class="tile2"><b>50 TB+</b><span>protected with IAM + S3 encryption</span></div><div class="tile2"><b>5M+</b><span>records processed / day</span></div></div></div>
+        <div class="case-rows">
+          <div class="r"><span class="lab">Problem</span><p>Daily pipelines moving <b>5M+ records</b> into Redshift were slow enough to threaten reporting deadlines.</p></div>
+          <div class="r"><span class="lab">Context</span><p>Consulting delivery in Pune — production pipelines a client’s business reporting depended on every morning.</p></div>
+          <div class="r"><span class="lab">My contribution</span><p>Reworked the <b>Databricks processing and Airflow orchestration</b> so the daily load ran leaner end to end.</p></div>
+          <div class="r"><span class="lab">Design decisions</span><p>Optimize the whole path — processing and orchestration together — instead of tuning one query and hoping the schedule holds.</p></div>
+          <div class="r"><span class="lab">Results</span><p>Pipelines <b>55% faster</b> — recognized with Accenture’s <b>Ace Award for Excellence</b>.</p></div>
+        </div>
+        <div class="chips"><span>Databricks</span><span>Airflow</span><span>Redshift</span><span>SQL</span><span>Python</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span>
+          <q>At Accenture I ran pipelines moving over 5 million records a day through Databricks and Airflow into Redshift, and made them 55% faster. That work earned the Ace Award for Excellence — it is where I learned to own a pipeline end to end.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-ipserlab">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">06</span>
+        <span><span class="where">IpserLab · Internship</span><h3>Inventory pipelines: $140K of slow-moving stock found</h3></span>
+        <span class="metric"><b>$140K</b><span>slow-moving inventory</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="IpserLab flow: GCP inventory to Python models to SQL Server to Power BI"><button type="button" class="node" data-tip="Inventory data for 1M+ records in a GCP warehouse."><span class="t">Source</span><span class="v" style="display:block">GCP warehouse inventory · 1M+ records</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Python and Pandas models cleaned, transformed, and analyzed inventory movement."><span class="t">Model</span><span class="v" style="display:block">Python / Pandas models</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="SSIS packages moved modeled data into the reporting store."><span class="t">ETL</span><span class="v" style="display:block">SSIS ETL</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Modeled inventory data landed in SQL Server."><span class="t">Store</span><span class="v" style="display:block">SQL Server</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="DAX reports surfaced $140K of slow-moving inventory for action."><span class="t">Decision</span><span class="v" style="display:block">Power BI · DAX reports</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> From 1M+ inventory records to a $140K decision in Power BI.</p><div class="chart"><h4>IpserLab impact — indexed</h4><p class="csub">Indexed: Before = 100 · lower is better</p><div class="bar-row"><span class="bl">Report prep · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Report prep · after (30% cut)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="bv">70</span></div><div class="bar-row"><span class="bl">Storage cost · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Storage cost · after (18% cut)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:82%"></span></span><span class="bv">82</span></div><div class="tiles"><div class="tile2"><b>$140K</b><span>slow-moving inventory identified</span></div><div class="tile2"><b>5 hrs/week</b><span>manual prep eliminated</span></div><div class="tile2"><b>1M+</b><span>records processed</span></div></div></div>
+        <div class="case-rows"><div class="r"><span class="lab">Problem</span><p>Inventory data across <b>1M+ records</b> was slow to report on, and slow-moving stock was hiding in it.</p></div><div class="r"><span class="lab">My contribution</span><p>Built <b>Python / Pandas</b> models over GCP warehouse inventory, <b>SSIS ETL</b> into SQL Server, and <b>Power BI DAX</b> reports on top.</p></div><div class="r"><span class="lab">Results</span><p>Surfaced <b>$140K of slow-moving inventory</b>, cut report prep <b>30%</b> and storage cost <b>18%</b>, and eliminated <b>5 hours/week</b> of manual prep.</p></div></div>
+        <div class="chips"><span>Python</span><span>Pandas</span><span>GCP</span><span>SSIS</span><span>SQL Server</span><span>Power BI</span><span>DAX</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span><q>At IpserLab I modeled over a million inventory records with Python and Pandas, loaded them through SSIS into SQL Server, and built Power BI DAX reports that surfaced $140K of slow-moving inventory — while cutting report prep by 30%.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-northeastern">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">07</span>
+        <span><span class="where">Northeastern University</span><h3>Finance data, automated: ~$120K/year saved</h3></span>
+        <span class="metric"><b>~$120K</b><span>saved per year</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="Northeastern flow: Excel finance data to dbt and Snowflake to reporting"><button type="button" class="node" data-tip="Finance data maintained in Excel, refreshed by hand."><span class="t">Source</span><span class="v" style="display:block">Excel financial data</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="dbt ELT models turned spreadsheets into tested, versioned finance tables."><span class="t">Transform</span><span class="v" style="display:block">dbt ELT models</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Modeled finance data in Snowflake for reporting."><span class="t">Warehouse</span><span class="v" style="display:block">Snowflake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Power Automate refreshed and validated weekly for 3+ teams."><span class="t">Automation</span><span class="v" style="display:block">Power Automate weekly refresh + validation</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Finance reporting teams could trust, documented in SharePoint."><span class="t">Decision</span><span class="v" style="display:block">Finance reporting · SharePoint docs</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Excel in, governed Snowflake models out — refreshed automatically every week.</p><div class="chart"><h4>Northeastern impact — indexed</h4><p class="csub">Indexed: Before = 100 · lower is better</p><div class="bar-row"><span class="bl">Reconciliation effort · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Reconciliation effort · after (30% less)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="bv">70</span></div><div class="bar-row"><span class="bl">Onboarding time · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Onboarding time · after</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="bv">70</span></div><div class="tiles"><div class="tile2"><b>~$120K/yr</b><span>saved</span></div><div class="tile2"><b>3+ teams</b><span>served by weekly refresh</span></div><div class="tile2"><b>Weekly</b><span>automated refresh + validation</span></div></div></div>
+        <div class="case-rows"><div class="r"><span class="lab">Problem</span><p>Finance reporting depended on <b>Excel data and manual reconciliation</b>, repeated every week.</p></div><div class="r"><span class="lab">My contribution</span><p>Built <b>dbt ELT models</b> into <b>Snowflake</b>, automated the weekly refresh and validation with <b>Power Automate</b> for <b>3+ teams</b>, and documented it all in SharePoint.</p></div><div class="r"><span class="lab">Results</span><p><b>30% less</b> reconciliation effort, about <b>$120K/year saved</b>, and faster onboarding through documentation.</p></div></div>
+        <div class="chips"><span>dbt</span><span>Snowflake</span><span>Power Automate</span><span>Excel</span><span>SharePoint</span><span>Data Validation</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span><q>At Northeastern I replaced manual Excel finance work with dbt models into Snowflake and a Power Automate weekly refresh for three-plus teams — 30% less reconciliation and about $120K a year saved.</q></div>
+      </div>
+    </article>
+
+    <article class="case reveal" id="case-project">
+      <button class="case-head" type="button" aria-expanded="false">
+        <span class="no">08</span>
+        <span><span class="where">Project</span><h3>Real-Time Product Review Pipeline</h3></span>
+        <span class="metric"><b>250K+</b><span>reviews streamed</span></span><span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="case-body">
+        <div class="flow" aria-label="Project flow: Kafka reviews to sentiment analysis to Tableau"><button type="button" class="node hot" data-tip="Product reviews streamed through Kafka — 250K+ records."><span class="t">Stream</span><span class="v" style="display:block">Kafka · 250K+ records</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="PySpark processing with NLTK sentiment analysis on each review."><span class="t">Process</span><span class="v" style="display:block">PySpark + NLTK sentiment</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Enriched reviews stored in Delta Lake on S3."><span class="t">Store</span><span class="v" style="display:block">Delta Lake on S3</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Tableau KPIs across 10 product categories and 5 regions."><span class="t">Decision</span><span class="v" style="display:block">Tableau KPIs</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Streaming reviews in, sentiment KPIs out — by category and region.</p><div class="chart"><h4>Pipeline at a glance</h4><p class="csub">Project scale</p><div class="tiles"><div class="tile2"><b>250K+</b><span>review records streamed</span></div><div class="tile2"><b>10</b><span>product categories</span></div><div class="tile2"><b>5</b><span>regions in Tableau KPIs</span></div><div class="tile2"><b>Real-time</b><span>Kafka → sentiment → dashboard</span></div></div></div>
+        <div class="case-rows"><div class="r"><span class="lab">Problem</span><p>Product reviews arrive as a stream, but sentiment insight usually arrives weeks later in a batch report.</p></div><div class="r"><span class="lab">My contribution</span><p>Built a <b>Kafka</b> streaming pipeline feeding <b>PySpark + NLTK</b> sentiment analysis into <b>Delta Lake on S3</b>.</p></div><div class="r"><span class="lab">Results</span><p><b>250K+ records</b> processed into <b>Tableau KPIs</b> across <b>10 categories and 5 regions</b>.</p></div></div>
+        <div class="chips"><span>Kafka</span><span>PySpark</span><span>NLTK</span><span>Delta Lake</span><span>Amazon S3</span><span>Tableau</span></div>
+        <div class="say"><span class="lab">Say this · 30 seconds</span><q>My real-time review pipeline streams 250K-plus product reviews through Kafka, scores sentiment with PySpark and NLTK, lands them in Delta Lake on S3, and serves Tableau KPIs across 10 categories and 5 regions.</q></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 04 WHY PROTECTIVE ============ -->
+<section class="sec white" id="why" data-step="6" data-label="Why Protective — why hire me">
+  <div class="wrap">
+    <p class="step reveal"><b>04</b> Why Protective · Why hire me</p>
+    <h2 class="big reveal">Their goal. <span class="serif">My through-line.</span></h2>
+    <p class="lede reveal">I read Protective’s site before building this page. Here is what the company is trying to do, what this team is building, and exactly where my work fits — value by value, responsibility by responsibility.</p>
+
+    <div class="mission reveal">
+      <span class="lab">Protective’s mission</span>
+      <h3>Help more people achieve the protection and security they deserve — <span class="serif">protecting futures for over 110 years.</span></h3>
+      <p>Founded in 1907 in Birmingham, Alabama, and part of the Daiichi Life Group, Protective serves people through life insurance and annuities, asset protection, acquisitions, stable value, and employee benefits. This role sits in P&amp;C Specialty Insurance Technology: building the modern data platform behind underwriting, claims, and business decision-making.</p>
+    </div>
+
+    <div class="goal-grid">
+      <article class="goal reveal">
+        <span class="lab">Protective’s goal</span>
+        <h3>Protection depends on decisions. Decisions depend on data people can trust.</h3>
+        <p>An underwriting or claims decision made on late, wrong, or unexplained data isn’t a data problem — it’s a broken promise to a customer. That’s why this team’s platform has to keep data <b>accurate, reliable, and accessible</b>.</p>
+      </article>
+      <div class="goal-arrow" aria-hidden="true">→</div>
+      <article class="goal mine reveal">
+        <span class="lab">My work, so far</span>
+        <h3>Accuracy-critical operational data, with validation designed in.</h3>
+        <p>Customs clearance data at DHL held to <b>exact-match accuracy</b>. Invoice and EDW data at UniFirst migrated, modeled, and traced KPI by KPI. Different domain, same standard: <b>the decision can’t be wrong, so the data can’t be either</b>.</p>
+      </article>
+    </div>
+
+    <h3 class="reveal" style="font-size:clamp(26px,4vw,40px);font-weight:880;letter-spacing:-.02em;margin:64px 0 6px">Four values, <span class="serif">four proofs.</span></h3>
+    <p class="lede reveal">Protective’s core values, matched to things I’ve actually done — not adjectives.</p>
+    <div class="values-grid">
+      <article class="value reveal"><div class="vno">01</div>
+        <h3>Do the Right Thing</h3><p class="means">Integrity, even when nobody is watching the pipeline.</p>
+        <p>I caught a <b>Power BI row-level security gap</b> before release, and audited SSIS packages before migration cutover — <b>flagging 2 blocked loads</b> and preventing a production failure. Raising a problem early is the job.</p></article>
+      <article class="value reveal"><div class="vno">02</div>
+        <h3>Serve People</h3><p class="means">Lead people to the right solutions.</p>
+        <p>I mapped <b>12 KPIs</b> to their Fabric dependencies to <b>unblock 5 dashboards</b> stakeholders were waiting on, and documented OneLake entities so new engineers could onboard without guessing.</p></article>
+      <article class="value reveal"><div class="vno">03</div>
+        <h3>Build Trust</h3><p class="means">Earn it, load after load.</p>
+        <p>At DHL my validation workflows track <b>field-level discrepancies to exact-match accuracy</b>. At UniFirst I resolved <b>14 data issues</b> end to end. Trust in data is built by checking, every time.</p></article>
+      <article class="value reveal"><div class="vno">04</div>
+        <h3>Aspire for Better</h3><p class="means">Be curious. Keep growing.</p>
+        <p><b>60% faster</b> pipelines after the Fabric migration, <b>~40% faster</b> on FactInvoiceLine, Git CI/CD from dev to test. And honestly: no direct insurance experience yet — I’m eager to learn the domain properly with senior engineers.</p></article>
+    </div>
+
+    <div class="jd reveal">
+      <div class="jd-head">
+        <h3>The role, line by line</h3>
+        <a href="https://jobs.lever.co/protective/cda548fc-8f6d-4cf4-82f0-dfcd5025b8b0" target="_blank" rel="noopener">Associate Data Engineer posting ↗</a>
+      </div>
+      <ul class="jd-list">
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">ETL / ELT pipelines</span><span class="proof">Hourly incremental loads at DHL; watermark + SCD pipelines at UniFirst; Airflow loads at Accenture.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">SQL extraction, transformation, optimization</span><span class="proof">T-SQL and Spark SQL daily, tuned on <b>billion-row tables</b>.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">Python processing &amp; automation</span><span class="proof">Pandas / PySpark pipelines; DHL <b>invoice-extraction automation</b>; 1M+ records at IpserLab.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">Microsoft Fabric workflows</span><span class="proof"><b>16B+ rows, 50+ tables</b> migrated to a Fabric Lakehouse; 5–8 dimension pipelines.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">Power BI reports &amp; semantic models</span><span class="proof"><b>12 KPIs mapped, 5 dashboards unblocked</b>, RLS gap caught; 4 Databricks SQL datasets feeding Power BI.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">Data validation &amp; troubleshooting</span><span class="proof">Exact-match validation at DHL; <b>14 data issues</b> resolved; SSIS audit prevented a production failure.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">Documentation &amp; data quality</span><span class="proof">OneLake documentation that became the <b>onboarding reference</b>; KPI lineage documented end to end.</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span><span class="need">Collaborate with senior engineers &amp; stakeholders</span><span class="proof">Associate scope on the UniFirst migration team; Git CI/CD reviews; stakeholder dashboards delivered.</span></li>
+      </ul>
+    </div>
+
+    <div class="honest reveal">
+      <b>The honest notes:</b> Azure Data Factory and Power BI semantic models are working knowledge in my stack — my deepest hands-on proof is Fabric pipelines + Power BI reporting. I don’t have direct insurance experience yet; what transfers is the accuracy discipline, and I want to learn underwriting and claims from your senior engineers. I’m based in <b>Boston</b>, so remote work with 3–5 Northeast offsites a year is an easy fit.
+    </div>
+
+    <div class="say reveal" style="margin-top:22px"><span class="lab">Say this · why hire me</span>
+      <q>Protective protects people’s futures, and that protection runs on underwriting and claims decisions. Those decisions need data that is accurate, reliable, and accessible — which is exactly the standard I’ve worked to at DHL and UniFirst, on the same Fabric and Power BI stack. I bring the pipelines and the validation discipline; I’m excited to learn insurance from your senior engineers.</q></div>
+  </div>
+</section>
+
+<!-- ============ 05 FIRST 90 DAYS ============ -->
+<section class="sec paper" id="plan" data-step="7" data-label="First 90 days — what I'll look at first">
+  <div class="wrap">
+    <p class="step reveal"><b>05</b> What I’ll look at first</p>
+    <h2 class="big reveal">My first <span class="serif">90 days.</span></h2>
+    <p class="lede reveal">Associate framing, honestly: learn the domain and the platform first, contribute small and safely, then earn one measurable improvement.</p>
+
+    <div class="plan-grid">
+      <article class="plan reveal">
+        <div class="days">30<em>.</em></div><h3>Learn</h3><p class="sub">Understand before touching.</p>
+        <ul>
+          <li>Underwriting and claims source systems — and the business definitions behind the numbers</li>
+          <li>Existing Fabric workspaces, Lakehouse layout, and Power BI semantic models</li>
+          <li>Where data quality hurts today: late loads, manual checks, untrusted reports</li>
+          <li>Shadow senior engineers; fill documentation gaps as I find them</li>
+        </ul>
+      </article>
+      <article class="plan mid reveal">
+        <div class="days">60<em>.</em></div><h3>Contribute</h3><p class="sub">Small, reviewed, shipped.</p>
+        <ul>
+          <li>Own small pipeline and report enhancements end to end, with review</li>
+          <li>Add validation checks on critical tables — exact-match where it matters</li>
+          <li>SQL optimization on the queries stakeholders wait on</li>
+          <li>Power BI model and report fixes, RLS included</li>
+        </ul>
+      </article>
+      <article class="plan reveal">
+        <div class="days">90<em>.</em></div><h3>Improve</h3><p class="sub">One reliability win, measured.</p>
+        <ul>
+          <li>Propose one improvement: an incremental-load pattern, a quality/RLS check, or KPI lineage documentation like my 12-KPI mapping</li>
+          <li>Measure it — pipeline runtime and accuracy, before and after</li>
+          <li>Present what I learned about the domain and the platform</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="questions reveal">
+      <h3>Questions I’ll ask</h3>
+      <ol>
+        <li>Which underwriting or claims decisions hurt most when data is late or wrong?</li>
+        <li>Where does Fabric sit versus legacy systems today — and what migrates next?</li>
+        <li>How is data quality measured on the team right now?</li>
+        <li>What does a great first six months look like for this associate role?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 JOURNEY ============ -->
+<section class="sec white" id="journey" data-step="8" data-label="Journey — Pune to Boston to Fabric">
+  <div class="wrap">
+    <p class="step reveal"><b>06</b> Experience</p>
+    <h2 class="big reveal">The <span class="serif">journey.</span></h2>
+    <p class="lede reveal">Five chapters, one through-line — taking accuracy-critical operational data and turning it into systems people can trust. Pune → Boston → Fabric.</p>
+
+    <div class="chapters">
+      <article class="chapter now reveal">
+        <span class="when">Sep 2026 – Present · Remote, USA</span>
+        <h3>DHL Express</h3><p class="role">Data and AI Engineer</p>
+        <p>Customs data platform on Azure Databricks — PySpark / Delta hourly incremental pipelines, invoice-extraction automation, exact-match validation, Power BI datasets.</p>
+        <span class="tag">Accuracy-critical data</span>
+      </article>
+      <article class="chapter reveal">
+        <span class="when">Jan – Sep 2026 · Boston, MA</span>
+        <h3>UniFirst</h3><p class="role">Data Engineer</p>
+        <p>The 16B+ row SQL Server / SSIS → Microsoft Fabric migration, FactInvoiceLine, Power BI KPI mapping, Git CI/CD and OneLake documentation.</p>
+        <span class="tag">Microsoft Fabric</span>
+      </article>
+      <article class="chapter reveal">
+        <span class="when">Feb – May 2025 · Internship</span>
+        <h3>IpserLab</h3><p class="role">Data Engineer Intern</p>
+        <p>Python data pipelines processing 1M+ records — Pandas-based cleaning, transformation, and loading.</p>
+        <span class="tag">Python · 1M+ records</span>
+      </article>
+      <article class="chapter reveal">
+        <span class="when">Aug 2024 – Aug 2025 · Boston, MA</span>
+        <h3>Northeastern University</h3><p class="role">Data Access Assistant</p>
+        <p>Data access and reporting support while completing the MS in Data Analytics Engineering.</p>
+        <span class="tag">Master’s chapter</span>
+      </article>
+      <article class="chapter reveal">
+        <span class="when">Oct 2021 – Jul 2023 · Pune, India</span>
+        <h3>Accenture</h3><p class="role">Data Engineer</p>
+        <p>Databricks + Airflow pipelines at 5M+ records/day into Redshift, 55% faster — Ace Award for Excellence.</p>
+        <span class="tag">Ace Award</span>
+      </article>
+      <article class="chapter reveal" style="background:var(--accent-soft);border-color:rgba(111,78,55,.4)">
+        <span class="when" style="color:var(--accent)">Next chapter · Remote + Northeast</span>
+        <h3>Protective Life?</h3><p class="role">Associate Data Engineer, P&amp;C Specialty</p>
+        <p>Underwriting and claims data on Fabric and Power BI — accurate, reliable, accessible. That’s the chapter I want to write next, with your senior engineers.</p>
+        <span class="tag">Let’s talk ↓</span>
+      </article>
+    </div>
+
+    <div class="cred-grid">
+      <div class="cred reveal"><span class="lab">Education</span>
+        <h3>MS, Data Analytics Engineering</h3><p>Northeastern University, Boston · Dec 2025</p></div>
+      <div class="cred reveal"><span class="lab">Education</span>
+        <h3>BE, Information Technology</h3><p>University of Mumbai · May 2021</p></div>
+      <div class="cred reveal"><span class="lab">Recognition</span>
+        <h3>Ace Award for Excellence</h3><p>Accenture — for pipelines made 55% faster at 5M+ records/day</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 CONTACT ============ -->
+<section class="sec paper" id="contact" data-step="9" data-label="Contact — the close">
+  <div class="wrap">
+    <p class="step reveal"><b>07</b> Contact</p>
+    <div class="closing reveal" style="margin-top:36px">
+      <h2>Let’s build the pipelines behind <span class="serif">Protective’s decisions.</span></h2>
+      <p>Tanay Malviya · Associate Data Engineer · Boston, MA<br>Fabric · Power BI · SQL · Python — remote, Northeast offsites welcome.</p>
+      <div class="contact">
+        <a class="primary" href="mailto:tanaymalviya30@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.7L3.2 6h17.6z"/></svg>
+          tanaymalviya30@gmail.com</a>
+      </div>
+      <div class="say" style="margin:36px auto 0;max-width:760px;text-align:left"><span class="lab">Say this · the close</span>
+        <q>Protective has protected people’s futures for over 110 years. I’d love to help protect the decisions behind that promise — with Fabric pipelines, Power BI reporting, and validation discipline I’ve already proven in production. Thank you for your time; I’m happy to go deeper on any of this.</q></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Built for my Protective Life interview — Tanay Malviya, Boston</span>
+    <span>Company details paraphrased from protective.com and the role posting</span>
+  </div>
+</footer>
+
+<div id="walkbar" role="toolbar" aria-label="Interview walkthrough controls">
+  <button type="button" class="ghostb" id="wPrev">← Prev</button>
+  <span class="wlabel" id="wLabel"><b>1 / 9</b> Hero</span>
+  <span class="wdots" id="wDots" aria-hidden="true"></span>
+  <button type="button" id="wNext">Next →</button>
+  <button type="button" class="ghostb" id="wExit" aria-label="Exit walkthrough">✕</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* marquee */
+var wins = [["16B+","rows migrated to Fabric"],["50+","EDW tables migrated"],["3.77B","row fact table"],
+["60%","faster pipelines"],["211","tables profiled · 3.7TB"],["12","KPIs mapped"],["5","dashboards unblocked"],
+["14","data issues resolved"],["5M+","records / day at Accenture"],["Ace Award","for Excellence"],
+["$140K","slow-moving inventory found"],["MS","Data Analytics Eng. · Northeastern, Dec 2025"]];
+var html = "";
+for (var r=0;r<2;r++) wins.forEach(function(w){
+  html += '<div class="mitem"'+(r?' aria-hidden="true"':'')+'><span class="star">✦</span><b>'+w[0]+'</b><span>'+w[1]+'</span></div>';
+});
+document.getElementById("mtrack").innerHTML = html;
+
+/* spoken intro — never autoplay */
+var intro = "Hi, I'm Tanay Malviya, a data engineer in Boston. I migrated 16 billion rows to Microsoft Fabric at UniFirst, built a 3.77 billion row fact pipeline, and now run accuracy-critical customs pipelines at DHL. I'm excited about Protective because underwriting and claims decisions can't be wrong — and neither can the data behind them.";
+var playBtn = document.getElementById("playBtn"), playLab = document.getElementById("playLab"), speaking = false;
+playBtn.addEventListener("click", function(){
+  if (!("speechSynthesis" in window)){ playLab.textContent = "Audio not supported here"; return; }
+  if (speaking){ window.speechSynthesis.cancel(); speaking=false; playLab.textContent="Play intro"; return; }
+  var u = new SpeechSynthesisUtterance(intro); u.rate = 0.98;
+  u.onend = u.onerror = function(){ speaking=false; playLab.textContent="Play intro"; };
+  speaking = true; playLab.textContent = "Stop";
+  window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+});
+
+/* flipping ID card */
+var card = document.getElementById("idcard");
+card.addEventListener("click", function(){ card.classList.toggle("flipped"); });
+card.addEventListener("keydown", function(e){
+  if (e.key==="Enter"||e.key===" "){ e.preventDefault(); card.classList.toggle("flipped"); }
+});
+
+/* skills toggle */
+var plain = document.getElementById("plainView"), periodic = document.getElementById("periodicView");
+var vP = document.getElementById("viewPlain"), vT = document.getElementById("viewPeriodic");
+function setView(showPeriodic){
+  plain.style.display = showPeriodic ? "none" : "";
+  periodic.classList.toggle("on", showPeriodic);
+  vP.setAttribute("aria-pressed", showPeriodic ? "false" : "true");
+  vT.setAttribute("aria-pressed", showPeriodic ? "true" : "false");
+}
+vP.addEventListener("click", function(){ setView(false); });
+vT.addEventListener("click", function(){ setView(true); });
+
+/* periodic table */
+var CATS = {
+  core:{label:"Core for Protective",color:"#6f4e37"},
+  cloud:{label:"Cloud & Platforms",color:"#c8a88a"},
+  eng:{label:"Engineering",color:"#7a5c40"},
+  db:{label:"Databases",color:"#d9c3a5"},
+  bi:{label:"BI & Quality",color:"#7c4a2d"}
+};
+var HONEST = "In my stack as working knowledge — my deepest hands-on proof is Fabric pipelines + Power BI reporting.";
+var SKILLS = [
+ {s:"Fb",n:"Microsoft Fabric",c:"core",w:"UniFirst — migrated the EDW from SQL Server / SSIS into a Fabric Lakehouse and rebuilt dimension pipelines on it.",p:"16B+ rows · 50+ tables · 60% faster",say:"Fabric is the platform I have shipped on most recently — a 16-billion-row migration at UniFirst."},
+ {s:"Pb",n:"Power BI",c:"core",w:"UniFirst KPI mapping and dashboard release; DHL Databricks SQL datasets feeding Power BI.",p:"12 KPIs mapped · 5 dashboards unblocked",say:"I do not just build pipelines — I make sure the Power BI layer on top is correct and secure."},
+ {s:"Sq",n:"SQL",c:"core",w:"T-SQL daily at UniFirst, Spark SQL at DHL and Accenture — CTEs, window functions, query optimization on billion-row tables.",p:"Billion-row tables, tuned",say:"SQL is my first language for data — I write it, tune it, and debug with it every day."},
+ {s:"Py",n:"Python",c:"core",w:"Pandas / PySpark pipelines; DHL invoice-extraction automation; 1M+ records at IpserLab.",p:"1M+ records · IpserLab",say:"Python is how I automate the messy parts — extraction, cleaning, validation."},
+ {s:"Et",n:"ETL / ELT",c:"core",w:"Hourly incremental loads at DHL; watermark + SCD pipelines at UniFirst; Airflow-orchestrated loads at Accenture.",p:"Hourly loads · 5M+ records/day",say:"Every pipeline I build is incremental, restartable, and validated — never a blind full reload."},
+ {s:"Dm",n:"Data Modeling",c:"core",w:"Designed FactInvoiceLine after profiling the source estate; dimension modeling for the Fabric migration.",p:"3.77B-row fact table",say:"I profile first, then model — that is how FactInvoiceLine handled 3.77 billion rows."},
+ {s:"Ad",n:"Azure Databricks",c:"cloud",w:"DHL customs platform and Accenture daily pipelines — PySpark processing at scale.",p:"5M+ records/day · hourly loads",say:"Databricks is where my heaviest PySpark work runs, at DHL today."},
+ {s:"Dl",n:"Delta Lake",c:"cloud",w:"DHL incremental pipeline storage layer on Azure Databricks.",p:"Hourly incremental loads",say:"Delta gives my incremental loads reliability — merges and history without the pain."},
+ {s:"Sn",n:"Snowflake",c:"cloud",w:"In my cloud warehouse stack alongside Fabric and Redshift.",p:"Cloud warehousing",say:"I am comfortable across cloud warehouses; Fabric is where my deepest recent proof is."},
+ {s:"Af",n:"Azure Data Factory",c:"cloud",star:true,w:HONEST,p:"Working knowledge",say:"ADF is in my stack; my deepest hands-on proof is Fabric pipelines + Power BI reporting."},
+ {s:"Ol",n:"OneLake",c:"cloud",w:"UniFirst Fabric estate — wrote the OneLake documentation that became the onboarding reference.",p:"Team onboarding reference",say:"I documented our OneLake setup so new engineers could onboard without guessing."},
+ {s:"Lh",n:"Lakehouse",c:"cloud",w:"UniFirst Fabric Lakehouse — landing zone for 50+ migrated EDW tables.",p:"50+ tables · 16B+ rows",say:"The Lakehouse pattern is what I migrated UniFirst onto — open, governed, queryable."},
+ {s:"Wh",n:"Data Warehouse",c:"cloud",w:"SQL Server EDW at UniFirst, Redshift at Accenture, Fabric warehouse patterns.",p:"EDW to Fabric migration",say:"I have worked both sides of a warehouse migration — legacy EDW and Fabric."},
+ {s:"Ps",n:"PySpark",c:"eng",w:"DHL customs pipelines and Accenture daily processing.",p:"5M+ records/day",say:"PySpark is my scale tool when SQL alone is not enough."},
+ {s:"Ss",n:"Spark SQL",c:"eng",w:"DHL Databricks SQL datasets for Power BI; transformation logic at Accenture.",p:"4 Power BI datasets",say:"Spark SQL lets me keep transformation logic readable and testable at scale."},
+ {s:"Si",n:"SSIS",c:"eng",w:"UniFirst legacy estate — audited SSIS packages during migration; the audit flagged 2 blocked loads and prevented a production failure.",p:"Production failure prevented",say:"I know SSIS well enough to migrate off it safely — and to catch what would break."},
+ {s:"db",n:"dbt",c:"eng",w:"In my transformation stack for tested, versioned SQL models.",p:"Tested SQL models",say:"dbt-style discipline — versioned, tested models — is how I like transformations managed."},
+ {s:"Aw",n:"Airflow",c:"eng",w:"Accenture pipeline orchestration for 5M+ records/day into Redshift.",p:"55% faster pipelines",say:"At Accenture, Airflow orchestration was half of making pipelines 55% faster."},
+ {s:"Kf",n:"Kafka",c:"eng",w:"In my streaming stack for event-driven ingestion patterns.",p:"Streaming ingestion",say:"Kafka is in my toolkit for streaming; my production proof is batch and hourly incremental."},
+ {s:"Ci",n:"Git CI/CD",c:"eng",w:"UniFirst Fabric dev-to-test promotion with Git-based deployment.",p:"Dev to test, versioned",say:"My Fabric work ships through Git CI/CD — reviewed, versioned, repeatable."},
+ {s:"Ms",n:"SQL Server",c:"db",w:"UniFirst EDW source system for the Fabric migration; T-SQL throughout.",p:"50+ tables migrated off it",say:"I migrated off SQL Server, so I understand its workloads from the inside."},
+ {s:"Pg",n:"PostgreSQL",c:"db",w:"In my relational database stack for application and analytics data.",p:"Relational modeling",say:"PostgreSQL is a comfortable home for modeled, queryable data."},
+ {s:"My",n:"MySQL",c:"db",w:"In my relational database stack alongside SQL Server and PostgreSQL.",p:"Relational modeling",say:"The relational fundamentals transfer — modeling, indexing, query tuning."},
+ {s:"Dx",n:"DAX",c:"bi",w:"Power BI measure logic behind the KPI reporting I mapped and released at UniFirst.",p:"12 KPIs",say:"DAX is where KPI definitions become numbers people can trust."},
+ {s:"Sm",n:"Semantic Models",c:"bi",star:true,w:HONEST,p:"Working knowledge",say:"Semantic models are in my stack; my deepest hands-on proof is Fabric pipelines + Power BI reporting."},
+ {s:"Dv",n:"Data Validation",c:"bi",w:"DHL exact-match validation on customs data; UniFirst SSIS audit; 14 data issues resolved.",p:"Exact-match accuracy · 14 issues",say:"Validation is not a step in my pipelines — it is the point of them."},
+ {s:"Sc",n:"SCD Type 1/2",c:"bi",w:"FactInvoiceLine dimension history handling in Fabric.",p:"3.77B-row fact pipeline",say:"SCD handling is how history stays correct when source data changes."},
+ {s:"Cd",n:"CDC",c:"bi",w:"Change-data-capture patterns behind watermark-based incremental loads.",p:"Incremental by design",say:"CDC thinking is what makes incremental loads safe instead of hopeful."},
+ {s:"Rl",n:"Row-Level Security",c:"bi",w:"Found and helped fix an RLS gap in UniFirst Power BI reporting before release.",p:"RLS gap caught pre-release",say:"I caught a row-level security gap before release — who sees which rows matters."}
+];
+var ptable = document.getElementById("ptable"), panel = document.getElementById("panel"), tiles = [];
+SKILLS.forEach(function(sk, idx){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "tile"; b.dataset.cat = sk.c;
+  b.setAttribute("role","option"); b.setAttribute("aria-selected","false");
+  b.setAttribute("aria-label", sk.n + " — " + CATS[sk.c].label);
+  b.innerHTML = '<span class="no"><span>'+String(idx+1).padStart(2,"0")+'</span><span class="cdot" style="background:'+CATS[sk.c].color+'"></span></span>'+
+    '<span class="sym">'+sk.s+(sk.star?'<span class="asterisk">*</span>':'')+'</span><span class="nm">'+sk.n+'</span>';
+  b.addEventListener("click", function(){ select(idx); });
+  b.addEventListener("mouseenter", function(){ if (window.innerWidth>980) select(idx); });
+  ptable.appendChild(b); tiles.push(b);
+});
+function select(idx){
+  var sk = SKILLS[idx];
+  tiles.forEach(function(t,i){
+    t.classList.toggle("sel", i===idx);
+    t.setAttribute("aria-selected", i===idx ? "true" : "false");
+  });
+  panel.innerHTML =
+    '<div class="ptop"><div class="psym">'+sk.s+(sk.star?'<span style="color:var(--accent)">*</span>':'')+'</div>'+
+    '<span class="pcat" style="background:'+CATS[sk.c].color+((sk.c==="db"||sk.c==="cloud")?';color:#2e211a':'')+'">'+CATS[sk.c].label+'</span></div>'+
+    '<h3>'+sk.n+'</h3>'+
+    '<div class="row"><span class="lab">Where I used it</span><p>'+sk.w+'</p></div>'+
+    '<div class="row"><span class="lab">Proof</span><p class="proof">'+sk.p+'</p></div>'+
+    '<div class="say"><span class="lab">Say this in the interview</span><q>'+sk.say+'</q></div>';
+}
+select(0);
+var filters = document.getElementById("filters");
+var fdefs = [{k:"all",label:"All elements",color:"#171310"},{k:"core",label:"★ Protective core",color:"#6f4e37",core:true}];
+Object.keys(CATS).forEach(function(k){ if(k!=="core") fdefs.push({k:k,label:CATS[k].label,color:CATS[k].color}); });
+var fbtns = [];
+fdefs.forEach(function(f){
+  var b = document.createElement("button");
+  b.type = "button"; if (f.core) b.className = "core-btn";
+  b.setAttribute("aria-pressed", f.k==="all" ? "true" : "false");
+  b.innerHTML = '<span class="sw" style="background:'+f.color+'"></span>'+f.label;
+  b.addEventListener("click", function(){
+    fbtns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    tiles.forEach(function(t){ t.classList.toggle("dim", f.k!=="all" && t.dataset.cat!==f.k); });
+  });
+  filters.appendChild(b); fbtns.push(b);
+});
+
+/* architecture lab */
+var STAGES = [
+ {n:"Sources",sub:"Policy · claims · underwriting systems · ERP · files",ctx:"Illustrative for Protective — the real map is my first 30 days.",
+  d:"Profile the source estate before designing anything: volumes, keys, update patterns, and what each field actually means to the business.",
+  why:"At UniFirst I profiled 211 tables / 3.7TB before modeling FactInvoiceLine. Guessing at source shape is how pipelines break in production.",
+  f:"A source changes quietly — a renamed field, a new status code — and downstream numbers shift with no error raised.",
+  c:"Schema and volume checks on landing; quarantine bad batches and alert. Never silently drop or silently publish."},
+ {n:"Ingestion",sub:"Incremental loads · watermarks · CDC",ctx:"How data arrives — safely, repeatedly, restartably.",
+  d:"Incremental loads with watermarks (and CDC where the source supports it), so each run moves only what changed and can be safely re-run.",
+  why:"Full reloads of billion-row tables are slow and fragile. Watermark loads made FactInvoiceLine ~40% faster and every run auditable.",
+  f:"A missed watermark window or a late-arriving update leaves a silent gap — claims missing from the very report meant to count them.",
+  c:"Reconcile row counts and control totals source-to-target on every load; overlap windows so late data is caught, not lost."},
+ {n:"Governed storage",sub:"Fabric Lakehouse · OneLake · Warehouse · RLS",ctx:"One governed home, with access designed in.",
+  d:"Land in a Fabric Lakehouse on OneLake with documented entities, and enforce row-level security where the data lives — not as an afterthought in each report.",
+  why:"I migrated 16B+ rows onto exactly this pattern at UniFirst, and documented OneLake so the team shared one map of the data.",
+  f:"The wrong audience sees the wrong rows — in insurance, a trust and compliance failure, not a cosmetic bug.",
+  c:"RLS reviewed before release, every time. I caught such a gap pre-release at UniFirst; that check is now habit."},
+ {n:"Transformation",sub:"Spark SQL · PySpark · SCD 1/2 · conformed dimensions",ctx:"Business logic, versioned and testable.",
+  d:"Transform with Spark SQL / PySpark into conformed dimensions and facts, with SCD Type 1/2 where history must be preserved.",
+  why:"Underwriting and claims both ask 'what did we know, and when?' SCD handling is how that history stays correct as records change.",
+  f:"Overwriting history in place — last month’s decision can no longer be explained because the data under it changed.",
+  c:"Versioned, reviewed transformations shipped through Git CI/CD, dev to test, like my UniFirst Fabric work."},
+ {n:"Quality",sub:"Validation · reconciliation · exact-match checks · quarantine",ctx:"The stage I refuse to skip.",
+  d:"Validation workflows on every load: field-level discrepancy tracking, reconciliation to source, and quarantine-and-flag for anything that fails.",
+  why:"At DHL, customs data is held to exact-match accuracy because a wrong field stops real shipments. Claims data deserves the same bar.",
+  f:"A pipeline 'succeeds' while publishing wrong numbers — the most dangerous failure, because nobody goes looking.",
+  c:"Exact-match checks, discrepancy reports, and resolved-issue tracking. I closed 14 data issues this way at UniFirst."},
+ {n:"Analytics",sub:"Power BI semantic models · DAX · KPI lineage",ctx:"Where decisions actually get made.",
+  d:"Curated Power BI semantic models and reports where every KPI traces back to its Fabric dependencies — lineage documented, definitions agreed with the business.",
+  why:"Mapping 12 KPIs to their dependencies unblocked 5 dashboards at UniFirst. A number nobody can trace is a number nobody should decide on.",
+  f:"Two dashboards, two definitions of the same KPI — and a meeting spent arguing about data instead of deciding.",
+  c:"One governed definition per KPI, RLS checked, lineage written down where the next engineer will find it."}
+];
+var stageRow = document.getElementById("stageRow"), inspector = document.getElementById("inspector"), stageBtns = [];
+STAGES.forEach(function(st, idx){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "stage";
+  b.setAttribute("aria-pressed", idx===0 ? "true" : "false");
+  b.innerHTML = '<span class="no">0'+(idx+1)+'</span><h3>'+st.n+'</h3><p>'+st.sub+'</p>';
+  b.addEventListener("click", function(){ setStage(idx); });
+  stageRow.appendChild(b); stageBtns.push(b);
+});
+function setStage(idx){
+  var st = STAGES[idx];
+  stageBtns.forEach(function(b,i){ b.setAttribute("aria-pressed", i===idx ? "true" : "false"); });
+  inspector.innerHTML =
+    '<span class="ilab">Stage inspector · 0'+(idx+1)+' / 06</span><h3>'+st.n+'</h3><p class="context">'+st.ctx+'</p>'+
+    '<div class="insp-grid">'+
+    '<div><span class="lab">Design decision</span><p>'+st.d+'</p></div>'+
+    '<div><span class="lab">Why this choice</span><p>'+st.why+'</p></div>'+
+    '<div class="failure"><span class="lab">Failure mode</span><p>'+st.f+'</p></div>'+
+    '<div class="control"><span class="lab">Control</span><p>'+st.c+'</p></div></div>';
+}
+setStage(0);
+
+/* expandable case studies */
+document.querySelectorAll(".case").forEach(function(cs){
+  var head = cs.querySelector(".case-head");
+  head.addEventListener("click", function(){
+    var open = cs.classList.toggle("open");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
+/* capability links open their case study */
+document.querySelectorAll('.practice a[href^="#case-"]').forEach(function(a){
+  a.addEventListener("click", function(){
+    var cs = document.querySelector(a.getAttribute("href"));
+    if (cs && !cs.classList.contains("open")){
+      cs.classList.add("open");
+      cs.querySelector(".case-head").setAttribute("aria-expanded","true");
+    }
+  });
+});
+
+
+/* clickable flow stages */
+document.querySelectorAll(".flow .node[data-tip]").forEach(function(node){
+  function show(){
+    var body=node.closest(".case-body"); if(!body) return;
+    body.querySelectorAll(".flow .node").forEach(function(n){n.classList.remove("active");});
+    node.classList.add("active");
+    var note=body.querySelector(".flow-note");
+    if(note) note.innerHTML="<b>"+node.querySelector(".v").textContent+" →</b> "+node.dataset.tip;
+  }
+  node.addEventListener("click",show);
+  node.addEventListener("mouseenter",show);
+  node.addEventListener("focus",show);
+});
+
+/* reveal + progress */
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.1}) : null;
+document.querySelectorAll(".reveal").forEach(function(el){
+  if (io && !reduced) io.observe(el); else el.classList.add("in");
+});
+var bar = document.getElementById("progress");
+window.addEventListener("scroll", function(){
+  var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max>0 ? (h.scrollTop/max*100) : 0) + "%";
+},{passive:true});
+
+/* interview walkthrough */
+var steps = Array.prototype.slice.call(document.querySelectorAll("section[data-step]"));
+var walkBtn = document.getElementById("walkBtn"), walkbar = document.getElementById("walkbar");
+var wLabel = document.getElementById("wLabel"), wDots = document.getElementById("wDots");
+var cur = 0, walking = false;
+steps.forEach(function(){ wDots.appendChild(document.createElement("i")); });
+var dots = wDots.children;
+function goTo(idx){
+  cur = Math.max(0, Math.min(steps.length-1, idx));
+  steps.forEach(function(s,i){ s.classList.toggle("current", walking && i===cur); });
+  for (var i=0;i<dots.length;i++) dots[i].className = i===cur ? "on" : "";
+  wLabel.innerHTML = "<b>"+(cur+1)+" / "+steps.length+"</b> "+steps[cur].dataset.label;
+  document.getElementById("wPrev").disabled = cur===0;
+  document.getElementById("wNext").textContent = cur===steps.length-1 ? "Finish ✓" : "Next →";
+  steps[cur].scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+}
+function setWalk(on){
+  walking = on;
+  document.body.classList.toggle("walking", on);
+  walkbar.classList.toggle("on", on);
+  walkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  walkBtn.textContent = on ? "■ Exit" : "▶ Walkthrough";
+  if (on){
+    var best = 0, bd = 1e12;
+    steps.forEach(function(s,i){
+      var d = Math.abs(s.getBoundingClientRect().top);
+      if (d<bd){ bd=d; best=i; }
+    });
+    goTo(best);
+  } else {
+    steps.forEach(function(s){ s.classList.remove("current"); });
+  }
+}
+walkBtn.addEventListener("click", function(){ setWalk(!walking); });
+document.getElementById("wExit").addEventListener("click", function(){ setWalk(false); });
+document.getElementById("wPrev").addEventListener("click", function(){ goTo(cur-1); });
+document.getElementById("wNext").addEventListener("click", function(){
+  if (cur===steps.length-1) setWalk(false); else goTo(cur+1);
+});
+document.addEventListener("keydown", function(e){
+  if (!walking) return;
+  if (e.key==="ArrowRight"||e.key==="PageDown"){ e.preventDefault(); goTo(cur+1); }
+  else if (e.key==="ArrowLeft"||e.key==="PageUp"){ e.preventDefault(); goTo(cur-1); }
+  else if (e.key==="Escape"){ setWalk(false); }
+});
+})();
+</script>
+</body>
+</html>
