@@ -1470,5 +1470,32 @@ document.addEventListener("keydown", function(e){
 })();
 </script>
 
+
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#FAF5EC;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;padding:24px">
+  <form id="gateForm" style="max-width:380px;width:100%;text-align:center;background:#fff;border:1.5px solid #E9D8C3;border-radius:24px;padding:40px 32px;box-shadow:0 24px 60px rgba(46,33,26,.14)">
+    <div style="font-size:34px;margin-bottom:10px">🔒</div>
+    <h1 style="font-size:24px;color:#171310;margin:0 0 8px">Tanay Malviya</h1>
+    <p style="color:#6F4E37;margin:0 0 24px;font-size:15px">This portfolio is private.<br>Enter the password to view it.</p>
+    <input id="gatePw" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #E9D8C3;border-radius:14px;font-size:16px;margin-bottom:14px;outline:none">
+    <button type="submit" style="width:100%;padding:14px;border:0;border-radius:14px;background:#2E211A;color:#FAF5EC;font-size:16px;font-weight:700;cursor:pointer">Unlock portfolio</button>
+    <p id="gateErr" style="color:#b3261e;font-size:14px;min-height:20px;margin:14px 0 0"></p>
+  </form>
+</div>
+<script>
+(function(){
+  var KEY='portfolio-unlocked', HASH='4df975a5ba6c6b4a5f102b2fa621a3eef8374691f1935edd3ca1d9759e7e06b4';
+  var gate=document.getElementById('gate');
+  if(sessionStorage.getItem(KEY)==='1'){gate.remove();return;}
+  document.documentElement.style.overflow='hidden';
+  document.getElementById('gateForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var v=document.getElementById('gatePw').value;
+    var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+    var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex===HASH){sessionStorage.setItem(KEY,'1');gate.remove();document.documentElement.style.overflow='';}
+    else{document.getElementById('gateErr').textContent='Wrong password. Please try again.';}
+  });
+})();
+</script>
 </body>
 </html>
