@@ -770,175 +770,90 @@ body.walking section.current{box-shadow:inset 0 0 0 3px var(--accent)}
   <div class="wrap">
     <p class="step reveal"><b>03</b> Pipeline Lab · Deep dive</p>
     <h2 class="big reveal">Inside the <span class="serif">pipelines.</span></h2>
-    <p class="lede reveal">This is how my production pipelines actually look — master pipeline on top, child pipelines per domain, notebooks doing the transforms, error handling underneath. Pick a company, click any box, and I'll explain it the way I would in the room.</p>
-
-    <div class="pl-tabs reveal" role="tablist" aria-label="Pipeline by company">
-      <button type="button" class="pl-tab on" data-pl="unifirst" role="tab" aria-selected="true">UniFirst · Microsoft Fabric</button>
-      <button type="button" class="pl-tab" data-pl="dhl" role="tab" aria-selected="false">DHL · Azure Databricks</button>
-      <button type="button" class="pl-tab" data-pl="accenture" role="tab" aria-selected="false">Accenture · Databricks + AWS</button>
-      <button type="button" class="pl-tab" data-pl="protective" role="tab" aria-selected="false">Protective · My blueprint</button>
-    </div>
-
-    <div class="pl-canvas reveal">
-      <div class="pl-master"><span class="pl-master-ic">⛓</span><div><b id="plMasterName"></b><small id="plMasterSub"></small></div><span class="pl-live"><i></i>Production shape</span></div>
-      <div class="pl-grid" id="plGrid"></div>
-      <div class="pl-error"><span class="pl-error-lab">⚠ Error handling</span><p id="plError"></p></div>
-      <div class="pl-metrics" id="plMetrics"></div>
-    </div>
-
-    <div class="pl-detail reveal" aria-live="polite">
-      <div class="pl-detail-main">
-        <span class="pl-detail-kicker" id="plDetailKicker"></span>
-        <h3 id="plDetailTitle"></h3>
-        <p id="plDetailDesc"></p>
-      </div>
-      <blockquote class="pl-say"><span>Say this in the interview</span><q id="plDetailSay"></q></blockquote>
-    </div>
-    <p class="pl-note" id="plNote"></p>
+    <p class="lede reveal">This is how my production pipelines actually look on the canvas — master pipeline, child pipelines, Lookup and Copy activities, notebooks, If conditions, and red failure paths. Pick a company, click any activity card, and I'll explain it the way I would in the room.</p>
+    <style>
+    .pc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+    .pc-tabs button{cursor:pointer;border:1.5px solid #6F4E37;background:transparent;color:#6F4E37;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px}
+    .pc-tabs button.on{background:#2E211A;color:#FAF5EC}
+    .pc-master{background:#2E211A;color:#E9D8C3;border-radius:14px;padding:11px 16px;font-size:13.5px;margin-bottom:0}
+    .pc-master b{color:#FAF5EC}
+    .pc-scroll{overflow-x:auto;border:1px solid #D8C7B2;border-top:none;border-radius:0 0 18px 18px;background:#F4F4F2}
+    .pc-canvas{position:relative;width:1400px;height:640px;background-image:radial-gradient(circle,#D9D9D6 1.1px,transparent 1.1px);background-size:22px 22px}
+    .pc-canvas svg{position:absolute;inset:0;width:1400px;height:640px}
+    .pc-card{position:absolute;width:196px;height:86px;background:#fff;border:1px solid #C9C9C6;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.10);cursor:pointer;text-align:left;padding:0;overflow:hidden;font-family:inherit}
+    .pc-card:hover{border-color:#6F4E37;box-shadow:0 6px 16px rgba(46,33,26,.18)}
+    .pc-card.on{border:2px solid #6F4E37;box-shadow:0 0 0 3px rgba(176,137,104,.4)}
+    .pc-head{display:flex;justify-content:space-between;align-items:center;background:#EDEDEA;color:#555;font-size:12px;padding:5px 9px;border-bottom:1px solid #E2E2DF}
+    .pc-check{width:17px;height:17px;border-radius:50%;background:#3E9B4F;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+    .pc-body{display:flex;gap:8px;align-items:flex-start;padding:8px 10px}
+    .pc-ic{font-size:19px;line-height:1.1}
+    .pc-name{font-size:13px;font-weight:700;color:#222;line-height:1.3;word-break:break-word}
+    .pc-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#6F4E37;margin:10px 2px 0;font-weight:700}
+    .pc-legend .g{color:#3E9B4F}.pc-legend .r{color:#C0392B}
+    .pc-metrics{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+    .pc-metrics span{background:#F1E4D3;border:1px solid #B08968;color:#2E211A;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+    .pc-detail{background:#FAF5EC;border:1.5px solid #B08968;border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    .pc-detail h3{margin:0 0 6px;font-size:19px;color:#171310;word-break:break-word}
+    .pc-detail .kick{color:#6F4E37;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900}
+    .pc-detail p{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:#171310}
+    .pc-say{background:#F1E4D3;border-left:4px solid #6F4E37;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#171310}
+    .pc-say b{display:block;color:#6F4E37;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+    @media(max-width:760px){.pc-detail{grid-template-columns:1fr}}
+    </style>
+    <div class="pc-tabs" id="pcTabs"></div>
+    <div class="pc-master" id="pcMaster"></div>
+    <div class="pc-scroll"><div class="pc-canvas" id="pcCanvas"></div></div>
+    <div class="pc-legend"><span><span class="g">━━▶</span> success path</span><span><span class="r">┅┅▶</span> failure path</span><span>✓ activity succeeded</span><span>Click any activity card</span></div>
+    <div class="pc-metrics" id="pcMetrics"></div>
+    <div class="pc-detail"><div><span class="kick" id="pcKick"></span><h3 id="pcTitle"></h3><p id="pcBody"></p></div><div class="pc-say"><b>Say this in the interview</b><span id="pcSay"></span></div></div>
   </div>
-</section>
-<style>
-.pl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}
-.pl-tab{cursor:pointer;border:1.5px solid #6F4E37;background:transparent;color:#6F4E37;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px;font-family:inherit}
-.pl-tab:hover{background:#E9D8C3}
-.pl-tab.on{background:#2E211A;color:#FAF5EC;border-color:#2E211A}
-.pl-canvas{background:radial-gradient(circle at 1px 1px,rgba(233,216,195,.16) 1px,transparent 0) 0 0/26px 26px,#2E211A;border-radius:22px;padding:20px;box-shadow:0 24px 50px rgba(46,33,26,.28)}
-.pl-master{display:flex;align-items:center;gap:12px;background:rgba(250,245,236,.07);border:1px solid rgba(233,216,195,.35);border-radius:14px;padding:12px 16px;color:#FAF5EC;margin-bottom:18px}
-.pl-master-ic{font-size:20px;background:#6F4E37;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
-.pl-master b{display:block;font-size:16px;letter-spacing:.01em}
-.pl-master small{color:#E9D8C3;font-size:12.5px}
-.pl-live{margin-left:auto;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B08968;display:flex;align-items:center;gap:7px;white-space:nowrap}
-.pl-live i{width:8px;height:8px;border-radius:50%;background:#9DBE8C;display:inline-block;animation:plpulse 1.8s ease-in-out infinite}
-@keyframes plpulse{0%,100%{opacity:1}50%{opacity:.35}}
-.pl-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:start}
-.pl-col{display:flex;flex-direction:column;gap:9px;min-width:0}
-.pl-col-lab{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#B08968;font-weight:800;text-align:center;margin-bottom:1px}
-.pl-arr{color:#B08968;font-size:20px;font-weight:900;padding-top:64px}
-.pl-box{cursor:pointer;text-align:left;font-family:inherit;background:#FAF5EC;border:2px solid transparent;border-radius:13px;padding:11px 12px;display:flex;gap:9px;align-items:flex-start;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;width:100%}
-.pl-box:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.3)}
-.pl-box.on{border-color:#B08968;box-shadow:0 0 0 3px rgba(176,137,104,.45)}
-.pl-box .ic{flex:none;width:32px;height:32px;border-radius:9px;background:#E9D8C3;display:grid;place-items:center;font-size:16px}
-.pl-box b{display:block;font-size:13.5px;color:#171310;line-height:1.25}
-.pl-box small{display:block;font-size:11.5px;color:#756253;line-height:1.35;margin-top:2px}
-.pl-error{display:flex;gap:12px;align-items:flex-start;margin-top:18px;border:1.5px dashed rgba(176,137,104,.7);border-radius:14px;padding:12px 16px;color:#E9D8C3}
-.pl-error-lab{flex:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#E0BE9A;padding-top:2px}
-.pl-error p{margin:0;font-size:13.5px;line-height:1.55}
-.pl-metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.pl-metrics span{background:rgba(250,245,236,.09);border:1px solid rgba(233,216,195,.3);color:#FAF5EC;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700}
-.pl-metrics b{color:#E0BE9A}
-.pl-detail{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px;background:#FAF5EC;border:1.5px solid #E9D8C3;border-radius:18px;padding:22px}
-.pl-detail-kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#6F4E37}
-.pl-detail h3{margin:6px 0 8px;font-size:24px;color:#171310}
-.pl-detail-main p{margin:0;font-size:15.5px;line-height:1.65;color:#3d2f24}
-.pl-say{margin:0;background:#2E211A;color:#FAF5EC;border-radius:14px;padding:18px}
-.pl-say span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#B08968;margin-bottom:8px}
-.pl-say q{font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.55;quotes:"“" "”"}
-.pl-note{font-size:13px;color:#756253;margin-top:12px}
-@media(max-width:900px){.pl-grid{grid-template-columns:1fr}.pl-arr{transform:rotate(90deg);padding:0;text-align:center}.pl-detail{grid-template-columns:1fr}.pl-live{display:none}}
-</style>
 <script>
 (function(){
-var COLS=["Sources","Ingest","Bronze / Silver","Transform / Validate","Gold / Serve"];
-var DATA={
-unifirst:{master:"PL_Master_EDW_Load — master pipeline",masterSub:"ForEach over domains → Invoke child pipeline per domain · scheduled + on-demand backfill",
-metrics:["<b>16B+</b> rows migrated","<b>50+</b> EDW tables","<b>60%</b> faster","<b>211</b> tables / 3.7 TB profiled","<b>7</b> SSIS audited · 2 blocked"],
-error:"Every activity has retry with back-off. On failure the pipeline takes the failure path: the run is written to an audit table with the error, an alert fires, and — critically — the watermark does not advance, so the next run re-reads exactly the window that failed. Nothing is silently skipped.",
-note:"UniFirst, Jan–Sep 2026. The shape above is how the Fabric estate was orchestrated; the dimension pipelines and FactInvoiceLine were mine.",
-cols:[
-[["🗄","SQL Server EDW","50+ tables · SSIS legacy","The enterprise warehouse lived on SQL Server, loaded by SSIS packages. Before migrating anything I audited 7 of those packages and flagged 2 blocked loads — migrating a broken load just moves the breakage.","Before cutover I audited the legacy SSIS packages instead of trusting them, and that caught two blocked loads before they became a production failure."],
-["🏭","AS/400 + Oracle ERP","Invoice & operational feeds","FactInvoiceLine pulled from two ERP worlds at once — AS/400 and Oracle — which meant different keys, different date logic, and a conforming step before anything could join.","FactInvoiceLine had to conform AS/400 and Oracle ERP data into one grain before it could be trusted."]],
-[["⧉","Copy Data activities","Parameterized · one pattern, many tables","Instead of 50 hand-built pipelines, Copy Data activities were parameterized — source, sink and watermark passed in as parameters — so one tested pattern loaded every table the same way.","We parameterized the copy pattern, so fifty tables loaded through one tested path instead of fifty one-offs."],
-["🔁","ForEach + Invoke pipeline","Child pipeline per domain","The master pipeline loops over domains with ForEach and invokes a child pipeline for each. A failure in one domain doesn't take down the whole load, and any domain can be re-run alone.","The master pipeline invokes a child per domain, so one domain can fail and re-run without touching the rest."]],
-[["🥉","Bronze · OneLake Delta","Raw + audit columns","Everything lands raw in OneLake Delta first, with audit columns — load time, source, batch id — so any number downstream can be traced back to the exact load that produced it. I documented these entities and that became the onboarding reference.","Bronze keeps the raw data plus audit columns, so every downstream number can be traced to its load."]],
-[["📓","Spark SQL notebooks","5–8 dimension pipelines — mine","I personally rebuilt 5–8 dimension pipelines in Spark SQL: cleaning, conforming keys, and shaping dimensions the fact tables could join to. Notebooks are where the business logic lives, versioned in Git with CI/CD promotion from dev to test.","I rebuilt five to eight dimension pipelines in Spark SQL, promoted through Git CI/CD from dev to test."],
-["🧾","FactInvoiceLine · 3.77B rows","Watermarks · SCD Type 1/2 · ~40% faster","The big fact pipeline: 3.77 billion invoice lines loaded incrementally by watermark, with slowly changing dimensions handled as Type 1 and Type 2 depending on whether history mattered. It ran about 40% faster than what it replaced.","FactInvoiceLine loads 3.77 billion rows incrementally by watermark, with SCD Type 1 and 2 where history matters."]],
-[["⭐","Gold star schema","Facts + conformed dimensions","Gold is a clean star schema — facts in the middle, conformed dimensions around them — so Power BI measures are simple and every report slices the same way.","Gold is a star schema, so every report slices the business the same way."],
-["📊","Power BI · Direct Lake","12 KPIs · 5 dashboards · RLS","The semantic model sits on Direct Lake, so reports read the Delta tables directly with no import refresh. I mapped 12 KPIs, unblocked 5 dashboards — and caught a row-level security gap before release.","I mapped twelve KPIs and caught a row-level security gap before it reached production."]]]},
-dhl:{master:"Databricks Workflows — hourly customs pipeline",masterSub:"Scheduled hourly incremental loads · historical backfill as a separate parameterized run",
-metrics:["<b>Hourly</b> incremental loads","<b>4</b> SQL datasets for Power BI","<b>Field-level</b> exact-match validation","Historical <b>backfill</b>"],
-error:"Workflows tasks retry automatically and alert on failure. Records that fail validation go to a reject table with reason codes instead of poisoning the publish — and if exact-match accuracy drops, publishing is blocked until a human looks. Delta time travel lets us roll back to the last good version.",
-note:"DHL Express, Sep 2026–present. Accuracy-critical: a wrong customs field is a held shipment, not a wrong chart.",
-cols:[
-[["✈","Shipment events","Azure Data Lake · hourly","Shipment events stream into Azure Data Lake continuously. Customs clearance runs on this data, so freshness is measured in hours, not days.","Customs data has to be fresh — we load incrementally every hour."],
-["🧾","Invoice PDFs","Documents, not tables","A large share of customs data starts life as invoice PDFs. There is no schema to copy from — the structure has to be extracted before it can be validated.","Half the challenge is that customs data starts as documents, not tables."]],
-[["🌊","Auto Loader / incremental Spark","Only what's new","Incremental ingestion picks up only new files and events each hour. The same pipeline, run with a date-range parameter, performed the historical backfill — one code path for both.","One parameterized pipeline handles both the hourly load and the historical backfill."],
-["🤖","Azure AI Document Intelligence","PDF → structured fields","Document Intelligence extracts invoice fields into structured data — shipper, values, line items — which becomes a customs entry draft a human can review instead of retyping.","We extract invoice fields with Document Intelligence and turn them into structured entry drafts."]],
-[["🥉","Delta bronze → silver","PySpark conform + join","Bronze keeps the raw events and extractions in Delta. Silver conforms them with PySpark — standardizing codes, joining shipments to their invoice lines, deduplicating.","Silver conforms shipments and invoice lines into one consistent shape."]],
-[["✓","Validation workflows","Field-level discrepancy checks","Every extracted and joined field is checked: discrepancies are flagged field by field and exact-match accuracy is measured, so we know precisely how much to trust each publish.","We measure exact-match accuracy field by field, so trust is a number, not a feeling."],
-["🚧","Quarantine rejects","Reason codes, never silent drops","Records that fail validation are quarantined with reason codes. They are visible, countable and fixable — never silently dropped and never silently published.","Bad records are quarantined with reason codes — visible and fixable, never silently dropped."]],
-[["🧮","4 Databricks SQL datasets","Curated for reporting","Four curated SQL datasets are the contract with reporting: stable names, stable grain, validated contents. Power BI never touches raw tables.","Reporting reads four curated datasets — never raw tables."],
-["📊","Power BI customs reporting","Clearance decisions","Customs teams report and decide from Power BI on top of those datasets. If the data is wrong, a shipment waits — which is why validation sits before publish, not after.","If this data is wrong, a shipment waits. That's the standard I build to."]]]},
-accenture:{master:"Airflow DAGs — daily client ingestion",masterSub:"Docker-packaged tasks · 5M+ records/day into Redshift",
-metrics:["<b>5M+</b> records/day","<b>55%</b> faster transforms","<b>+35%</b> consistency","<b>50 TB+</b> secured","🏆 Ace Award"],
-error:"Airflow retries with SLA alerts catch late or failed tasks. Daily loads are idempotent — re-running a day replaces that day's partition instead of duplicating it — and row-count reconciliation compares source to target before the load is called done.",
-note:"Accenture, Oct 2021–Jul 2023. Consulting delivery: production pipelines a client's reporting depended on every morning.",
-cols:[
-[["🏢","Client source systems","5M+ records every day","Client operational systems produced over five million records a day that had to land, transform and be reportable by morning. Volume was the easy part; consistency was the work.","Five million records a day had to be reportable by morning, every morning."]],
-[["🌬","Airflow + Docker ingestion","Deploy: 2 days → hours","Ingestion ran as Airflow DAGs with Docker-packaged tasks. Containerizing cut deployment from two days to hours and reduced manual effort by 40% — the pipeline became something we could ship, not babysit.","Docker cut our deployment from two days to hours and manual effort by forty percent."]],
-[["🥉","Delta Lake landing","Raw, replayable","Data landed in Delta Lake first, so any downstream transform could be replayed from raw instead of re-extracting from client systems.","Landing raw in Delta meant we could replay transforms without re-extracting."]],
-[["⚡","Databricks PySpark / Spark SQL","Optimization: 55% faster","I optimized the Databricks transforms — partitioning, joins, Delta layout — making pipelines 55% faster and data consistency 35% better. That work earned the Ace Award for Excellence.","Optimizing the Spark transforms made pipelines fifty-five percent faster — that earned the Ace Award."],
-["✓","Count reconciliation","Source vs target, daily","Every load reconciled record counts from source to target. A mismatch stopped the day from being marked complete — better a late report than a wrong one.","We reconciled counts daily; a mismatch meant the day wasn't done."]],
-[["🏛","Amazon Redshift","Serving layer","Curated data served from Redshift, modeled for the client's reporting queries rather than mirroring source tables.","Redshift was modeled for the questions the business actually asked."],
-["🔐","AWS IAM + S3 encryption","50 TB+ client data","Access was governed with IAM roles and S3 encryption across more than 50 TB of client data — security designed in, because consulting data is someone else's crown jewels.","We secured over fifty terabytes of client data with IAM and S3 encryption."]]]},
-protective:{master:"My blueprint — PL_Master_Insurance_Load (assumed)",masterSub:"How I would shape it: master → child pipelines per domain (policy · claims · billing)",
-metrics:["<b>Assumed</b> blueprint","Earned premium · incurred loss","<b>Loss ratio</b> defined once","RLS by region / producer"],
-error:"A reconciliation gate before gold publishes: premium and claim totals must tie back to source control totals, or gold does not move. Bad records quarantine with reason codes, alerts carry lineage — which source file, which batch — so an underwriter's question can be answered in minutes.",
-note:"Assumed blueprint, based on the role description — policy, claims and billing domains feeding underwriting and claims decisions. I would validate every assumption with the team in my first weeks.",
-cols:[
-[["📄","Policy admin system","Coverage · endorsements · renewals","Policies, coverages and endorsements are the spine: who is insured, for what, from when to when. Endorsements make this effective-dated — the policy as of any date must be reconstructable.","Policy data is effective-dated; you must reconstruct coverage as of any date."],
-["🚨","Claims system","FNOL · reserves · payments","Claims arrive as first notice of loss, then reserves move and payments post over months or years. Incurred loss is paid plus reserve, so reserve history matters as much as payments.","Incurred loss is paid plus reserve — so reserve history is first-class data."],
-["💳","Billing · CRM · external risk","Premium transactions · producer data","Billing tells you what premium was actually collected, CRM who sold and services the policy, and external data enriches risk. Earned premium needs all three to agree.","Earned premium only means something when policy, billing and claims agree."]],
-[["⧉","Fabric / ADF Copy + mirroring","Incremental · parameterized","Incremental copy or mirroring per domain, parameterized like UniFirst: one tested pattern, child pipeline per domain under a master, watermarks so late-arriving claim updates are captured, not missed.","I'd reuse the parameterized master/child pattern that worked at UniFirst."]],
-[["🥉","Bronze raw Delta","Full lineage, replayable","Raw Delta with audit columns and lineage. Insurance questions are often 'what did we know on that date?' — bronze plus effective dating is how you answer honestly.","Bronze with lineage answers: what did we know on that date?"],
-["🥈","Silver conformed","Policy · Claim · Customer","Silver conforms the three core entities — Policy, Claim, Customer — with one key each across systems, so underwriting and claims are finally talking about the same customer.","One conformed key for policy, claim and customer across every system."]],
-[["🧮","Earned premium & incurred loss","The two numbers everything divides by","Transform logic earns premium over the policy term and builds incurred loss from payments plus reserve movement. Accident-year versus calendar-year views both come from the same facts.","Accident year and calendar year should come from the same facts, not two spreadsheets."],
-["✓","Reconciliation gate","Totals tie to source before gold","Before gold publishes, premium and claim totals reconcile to source control totals. If they don't tie, gold doesn't move and the alert says why.","Gold doesn't publish until totals tie back to source."]],
-[["⭐","Gold star schema","FactPremium · FactClaim","FactPremium and FactClaim at clean grains, conformed dimensions for policy, coverage, producer, region and date — built for loss-ratio questions at any slice.","FactPremium and FactClaim, sliced by coverage, producer and region."],
-["📊","Power BI semantic model","Direct Lake · measures defined once","One semantic model on Direct Lake with measures defined once — earned premium, incurred loss, loss ratio, frequency, severity — and row-level security by region and producer, the gap I caught at UniFirst designed in from day one.","Loss ratio defined once in the model, with RLS by region and producer from day one."]]]}
-};
-var grid=document.getElementById('plGrid'),cur='unifirst';
-function selectBox(btn,box,col){
-  grid.querySelectorAll('.pl-box').forEach(function(b){b.classList.remove('on')});
-  btn.classList.add('on');
-  document.getElementById('plDetailKicker').textContent=col;
-  document.getElementById('plDetailTitle').textContent=box[1];
-  document.getElementById('plDetailDesc').textContent=box[3];
-  document.getElementById('plDetailSay').textContent=box[4];
+var ICONS={"Lookup": "🔍", "Copy data": "⧉", "Set variable": "(x)", "ForEach": "🔁", "Invoke pipeline": "⛓", "Notebook": "📓", "Schedule trigger": "🕐", "Schedule": "🕐", "If condition": "◇", "If / branch": "◇", "Web": "🌐", "Fail": "⛔", "Stored procedure": "⚙", "Semantic model": "◉", "Task · Notebook": "📓", "Task · SQL": "▦", "Power BI": "◉", "Alert": "🔔", "Parameterized run": "↺", "Sensor": "👁", "Docker task": "🐳", "Databricks task": "✦", "Load task": "⇥", "Check task": "✓", "Publish": "★", "Retry / SLA": "↺", "Re-run": "↺", "Governance": "🔒", "Lakehouse": "🥉"};
+var DATA={"unifirst": {"tab": "UniFirst · Microsoft Fabric", "master": "PL_Master_EDW_Load — scheduled daily + on-demand backfill · ForEach domains → Invoke child pipelines · watermark advances only on success", "metrics": ["16B+ rows migrated", "50+ EDW tables", "60% faster", "3.77B FactInvoiceLine", "211 tables / 3.7 TB profiled", "12 KPIs · 5 dashboards"], "cards": [["trig", "Schedule trigger", "TRG_Daily_EDW_Load", 20, 40, "Daily schedule trigger plus on-demand backfill with start/end parameters. The master pipeline is the single entry point — nobody runs child pipelines by hand in production.", "One master pipeline, scheduled — that is how fifty tables load the same way every day."], ["lctl", "Lookup", "Lookup_LastUpdated_ControlTable", 250, 40, "Reads the control table for each domain's last successful watermark. This is the memory of the pipeline: what has already been loaded, per table.", "The control table is the pipeline's memory — it knows exactly where yesterday stopped."], ["lmax", "Lookup", "Lookup_Max_UpdatedAt_Source", 480, 40, "Queries the source for MAX(updated_at) so the load window is bounded: load everything after the last watermark, up to this maximum. No gaps, no overlaps.", "We bound the window first, then load — that is what makes incremental loads safe to re-run."], ["setvar", "Set variable", "Set_Watermark_Window", 710, 40, "Stores window start/end in pipeline variables passed to every child pipeline as parameters. One definition of the window for the whole run.", "The window is defined once and passed down — every child loads the same slice of time."], ["foreach", "ForEach", "ForEach_Domain_Tables", 940, 40, "Loops over the domain/table list from the control table, in parallel batches. Adding a table means adding a control row, not building a new pipeline.", "New table? Add a control row. The pipeline pattern does not change."], ["invoke", "Invoke pipeline", "Invoke_PL_Dim_Load (child)", 1170, 40, "Master invokes a child pipeline per domain. A failure in one domain is isolated — re-run that child alone without touching the rest of the estate.", "Child pipelines per domain: one domain can fail and re-run without taking down the load."], ["ccust", "Copy data", "Copy_DimCustomer", 1170, 180, "Parameterized Copy activity: SQL Server EDW to Bronze OneLake Delta. Source, sink and watermark filter are parameters — one tested pattern for every dimension. Before migration I audited 7 SSIS packages and flagged 2 blocked loads.", "Copy activities are parameterized, so fifty tables load through one tested path."], ["cprod", "Copy data", "Copy_DimProduct", 940, 180, "Parallel dimension copy. Dimensions load concurrently because they are independent; the fact waits for all of them.", "Dimensions load in parallel — independence is free performance."], ["cdate", "Copy data", "Copy_DimDate_Location", 710, 180, "Date and location dimensions conformed once and reused by every fact. Stable surrogate keys so history joins correctly.", "Conformed dimensions are why every report agrees on what a date or a location means."], ["ndim", "Notebook", "Notebook_Dim_Conformance_SCD", 480, 180, "Spark SQL notebook: cleanse, conform keys, SCD Type 1/2 history. I personally rebuilt 5–8 dimension pipelines like this, versioned in Git with CI/CD dev-to-test promotion.", "Notebooks hold the business logic; the pipeline only orchestrates. I rebuilt five to eight of these dimension pipelines."], ["cfact", "Copy data", "Copy_FactInvoiceLine_AS400_Oracle", 480, 340, "Incremental copy of invoice lines from AS/400 and Oracle ERP, filtered by the watermark window. Two ERP worlds, different keys and date logic, landed raw in Bronze first.", "FactInvoiceLine conforms AS/400 and Oracle into one grain — that was the hard part."], ["nfact", "Notebook", "Notebook_FactInvoiceLine_MERGE_SCD", 710, 340, "MERGE into the 3.77B-row fact with SCD handling and deduplication. Incremental by watermark — history is never reloaded to load today. Runtime cut ~40%.", "3.77 billion rows, incremental by watermark, forty percent faster."], ["recon", "Lookup", "Lookup_RowCount_Reconciliation", 940, 340, "Post-load reconciliation: source window count vs Bronze vs Gold count, plus control totals. Mismatch routes to the failure path — bad data never reaches Power BI quietly.", "Reconciliation is a gate, not a report. Counts must tie before anything publishes."], ["ifc", "If condition", "If_Counts_Match", 1170, 340, "Branch on reconciliation result. True: update control table and refresh the semantic model. False: alert, quarantine, fail — watermark held.", "The If condition is where the pipeline decides: publish, or protect the business from bad numbers."], ["upd", "Stored procedure", "Update_Control_Table", 1170, 500, "Only on success: advance each domain's watermark to the window end and stamp run id, rows loaded, duration. This is the audit trail for every load.", "The watermark only moves on success — a failed run re-reads exactly the window that failed."], ["refresh", "Semantic model", "Semantic_Model_Refresh_DirectLake", 940, 500, "Refresh the Power BI semantic model over Gold Delta (Direct Lake). 12 KPIs mapped, 5 dashboards unblocked — and I caught a row-level security gap here before release.", "I caught an RLS gap before it shipped. In insurance that instinct protects the whole book."], ["teams", "Web", "Web_Teams_Success_Notification", 710, 500, "Web activity posts run summary to Teams: domains loaded, rows, duration, reconciliation status. Operations sees success without opening Fabric.", "Success is announced, failure is alarmed — nobody has to go looking."], ["alert", "Web", "Web_Alert_OnFailure", 480, 500, "Failure path from Copy, Notebook and reconciliation: alert with pipeline name, activity, error and run id. Retry with back-off happens first for transient errors.", "Alerts carry the run id and the failing activity — debugging starts with evidence, not guessing."], ["quar", "Copy data", "Quarantine_Rejects_Audit", 250, 500, "Failed/rejected rows land in a quarantine/audit table with reason codes, never silently dropped. They can be inspected, fixed and replayed from Bronze.", "Rejected rows are quarantined with reasons — never silently dropped."], ["fail", "Fail", "Fail_Pipeline_With_Error", 20, 500, "Explicit Fail activity with a custom error code/message so the master run is marked failed and downstream refresh never happens on partial data.", "Failing loudly is a feature. Partial data in a dashboard is the real failure."]], "edges": [["trig", "lctl"], ["lctl", "lmax"], ["lmax", "setvar"], ["setvar", "foreach"], ["foreach", "invoke"], ["invoke", "ccust"], ["invoke", "cprod"], ["invoke", "cdate"], ["ccust", "ndim"], ["cprod", "ndim"], ["cdate", "ndim"], ["ndim", "cfact"], ["cfact", "nfact"], ["nfact", "recon"], ["recon", "ifc"], ["ifc", "upd"], ["upd", "refresh"], ["refresh", "teams"], ["ccust", "alert", "f"], ["nfact", "alert", "f"], ["ifc", "quar", "f"], ["alert", "fail", "f"]]}, "dhl": {"tab": "DHL · Azure Databricks", "master": "Databricks Workflows DAG — hourly schedule · task dependencies · retries + failure alerts · publish blocked on validation failure", "metrics": ["Hourly incremental loads", "4 SQL datasets for Power BI", "Field-level exact-match validation", "Historical backfill", "Document Intelligence extraction"], "cards": [["trig", "Schedule trigger", "TRG_Hourly_Customs_Load", 20, 40, "Hourly Workflow schedule. Historical backfill is the same DAG run with date-range parameters — one code path for history and today.", "Backfill and hourly loads share one path, so history follows today's rules."], ["ing", "Task · Notebook", "Task_Ingest_ShipmentEvents_AutoLoader", 250, 40, "Auto Loader incrementally discovers new shipment files in Azure Data Lake — checkpointed, exactly-once, schema evolution handled.", "Auto Loader processes each file once — no duplicates, no missed hours."], ["ext", "Task · Notebook", "Task_Extract_Invoices_DocIntel", 250, 200, "Azure AI Document Intelligence extracts commercial invoice fields — line items, values, parties — into structured customs entry drafts.", "The truth arrives as a document; extraction turns it into data."], ["bronze", "Task · Notebook", "Task_Bronze_Delta_Landing", 480, 110, "Raw Delta tables with ingestion metadata. Delta ACID + time travel: a bad load rolls back to the last good version.", "Delta time travel is our undo button for production data."], ["silver", "Task · Notebook", "Task_Silver_Conformance_PySpark", 710, 110, "PySpark cleanse/conform: standardize codes, deduplicate shipments, join invoice documents to shipments on keys.", "Silver is where shipment and invoice finally agree on what happened."], ["val", "Task · Notebook", "Task_Validation_ExactMatch", 940, 110, "Field-level validation against source: exact-match accuracy per field, discrepancies flagged with reason codes.", "We measure accuracy field by field — customs cannot be approximately right."], ["branch", "If / branch", "If_Accuracy_Threshold_Met", 1170, 110, "Pass: publish. Fail: quarantine + alert, publish blocked, last good Delta version keeps serving Power BI.", "If accuracy drops, publishing stops. Stale-but-correct beats fresh-and-wrong."], ["pub", "Task · SQL", "Task_Publish_4_SQL_Datasets", 1170, 300, "Four governed Databricks SQL datasets over Gold Delta, shaped for customs clearance and reporting.", "Four datasets, one definition each — reports stop disagreeing."], ["pbi", "Power BI", "PowerBI_Customs_Clearance", 940, 300, "Dashboards operations use to clear or hold shipments, refreshed hourly after validation passes.", "The pipeline ends at a decision: clear this shipment, or hold it."], ["quar", "Task · Notebook", "Task_Quarantine_Rejects", 1170, 470, "Failed records to a reject Delta table with reason codes for inspection and replay — never silently dropped.", "Rejects are quarantined with reasons, ready to replay after a fix."], ["alert", "Alert", "Alert_OnFailure_PublishBlocked", 940, 470, "Workflow failure alert with task, error and run link. Retries handle transients first.", "Alerts arrive with the failing task named — no hunting through logs."], ["back", "Parameterized run", "Run_Historical_Backfill", 20, 300, "Separate parameterized backfill run over historical ranges, idempotent per day — re-running a day replaces it, never doubles it.", "Idempotent backfill: re-run any day safely."]], "edges": [["trig", "ing"], ["trig", "ext"], ["ing", "bronze"], ["ext", "bronze"], ["bronze", "silver"], ["silver", "val"], ["val", "branch"], ["branch", "pub"], ["pub", "pbi"], ["branch", "quar", "f"], ["quar", "alert", "f"], ["back", "bronze"]]}, "accenture": {"tab": "Accenture · Airflow + Databricks + AWS", "master": "Apache Airflow DAG — scheduled tasks · Docker containers · retries + SLA alerts · idempotent daily loads", "metrics": ["5M+ records/day", "55% faster queries", "35% better consistency", "Deploy 2 days → hours", "Ace Award for Excellence", "50 TB+ secured"], "cards": [["trig", "Schedule", "DAG_Daily_Client_Load", 20, 40, "Airflow DAG on a daily schedule; each task is a box with dependencies, retries and SLA alerts.", "At Accenture I learned production discipline: the pipeline runs whether you watch or not."], ["sensor", "Sensor", "Sensor_Source_Files_Landed", 250, 40, "Sensor waits for source files to land complete before anything starts — no partial-file loads.", "Sensors stop the classic failure: loading half a file."], ["docker", "Docker task", "Docker_Ingest_Tasks_5M_Day", 480, 40, "Containerized ingestion tasks, same image dev to prod. Deployment cut from two days to hours, manual effort down 40%, 5M+ records/day.", "Containers plus Airflow turned a two-day deployment into hours."], ["spark", "Databricks task", "Databricks_PySpark_Transform_Delta", 710, 40, "PySpark/Spark SQL on Delta Lake: partition pruning, caching, optimization. Queries 55% faster, consistency 35% better — Ace Award work.", "Optimization is not guessing: profile the shuffle, fix the partition, measure again."], ["red", "Load task", "Load_Redshift_Curated", 940, 40, "Curated tables to Redshift with sort/distribution keys matched to analyst query patterns.", "The warehouse is shaped around the questions analysts actually ask."], ["recon", "Check task", "Reconciliation_Source_vs_Redshift", 1170, 40, "Row-count and control-total reconciliation source vs Redshift before downstream release.", "Counts tie, or downstream does not run."], ["pub", "Publish", "Publish_Client_Reporting", 1170, 220, "Release curated datasets to client reporting only after reconciliation passes.", "Publish is earned by reconciliation, not by the clock."], ["retry", "Retry / SLA", "Retry_SLA_Alert_OnFailure", 940, 220, "Task retries with back-off; SLA miss alerts the on-call with DAG run and task instance.", "Retries absorb transients; alerts catch the rest early."], ["idem", "Re-run", "Idempotent_Daily_Rerun", 710, 220, "Loads are idempotent per day: re-running replaces that day's partition, never duplicates it.", "Re-run any day safely — that is what idempotent buys you."], ["gov", "Governance", "AWS_IAM_S3_Encryption", 480, 220, "IAM least-privilege roles per pipeline, S3 encryption at rest for 50 TB+ client data.", "50 terabytes of client data — access control was part of the pipeline."]], "edges": [["trig", "sensor"], ["sensor", "docker"], ["docker", "spark"], ["spark", "red"], ["red", "recon"], ["recon", "pub"], ["docker", "retry", "f"], ["spark", "retry", "f"], ["retry", "idem", "f"], ["gov", "docker"]]}, "protective": {"tab": "Protective · My blueprint (assumed)", "master": "PL_Master_Insurance_Load (assumed) — nightly + intraday · master/child per domain · reconciliation gate before gold publishes", "metrics": ["Assumed blueprint — validate with your team", "Fabric + ADF + Power BI", "Loss ratio defined once", "RLS by region / producer"], "cards": [["trig", "Schedule trigger", "TRG_Nightly_Insurance_Load", 20, 40, "Assumed: nightly master load plus intraday claims refresh. Same master/child pattern I ran at UniFirst.", "Same pattern as UniFirst, pointed at policy, claims and billing."], ["lctl", "Lookup", "Lookup_Control_Watermarks", 250, 40, "Control table watermarks per domain — policy, claims, billing each remember where they stopped.", "Each domain keeps its own watermark; one lagging source never blocks the rest."], ["cpol", "Copy data", "Copy_Policy_Admin", 480, 40, "Policy administration: coverage, endorsements, limits, effective dates — the spine every domain joins to.", "Everything joins back to the policy — protect that key first."], ["cclm", "Copy data", "Copy_Claims_FNOL_Reserves", 480, 200, "Claims: FNOL, reserve movements, payments, adjuster activity. Reserve history effective-dated, never overwritten.", "Claims need history: what we believed then vs what we know now."], ["cbill", "Copy data", "Copy_Billing_CRM_External", 480, 360, "Premium billing, producer hierarchy, CRM and external risk data for underwriting.", "Earned vs written premium is where loss ratio is won or lost."], ["bronze", "Lakehouse", "Bronze_Raw_Delta_OneLake", 710, 200, "Raw Delta in OneLake with audit columns — every reported number traceable to its source load.", "In insurance, lineage is the audit trail."], ["silver", "Notebook", "Notebook_Silver_Conformed_Entities", 940, 200, "Conform Policy / Claim / Customer across systems, SCD Type 2 history, standardize status codes.", "Silver is where three systems stop giving three answers."], ["gate", "If condition", "If_Reconciliation_Gate_Passes", 1170, 200, "Premium and claim totals must tie to source/control totals. Pass: publish gold. Fail: quarantine + alert, gold untouched.", "No silent bad numbers to underwriting — the gate decides."], ["gold", "Notebook", "Notebook_Gold_FactPremium_FactClaim", 1170, 380, "Gold star schema: FactPremium (earned by month), FactClaim (transactions), dims policy/product/producer/geography/date. Accident-year and calendar-year both computable.", "Loss ratio is incurred losses over earned premium — the model makes that definition unavoidable."], ["sem", "Semantic model", "Semantic_Model_DirectLake_RLS", 940, 380, "Direct Lake semantic model, measures defined once, RLS so regions/producers see only their book. Underwriting and claims dashboards on top.", "I caught an RLS gap at UniFirst; here RLS protects the book itself."], ["alert", "Web", "Web_Alert_Quarantine_OnFailure", 1170, 540, "Failure path: alert senior engineers with run id and lineage, rejects quarantined with reason codes.", "Failure arrives with lineage attached, not as a mystery."], ["teams", "Web", "Web_Success_Notification", 710, 380, "Run summary to the team: domains, rows, reconciliation status.", "Success announced, failure alarmed."]], "edges": [["trig", "lctl"], ["lctl", "cpol"], ["lctl", "cclm"], ["lctl", "cbill"], ["cpol", "bronze"], ["cclm", "bronze"], ["cbill", "bronze"], ["bronze", "silver"], ["silver", "gate"], ["gate", "gold"], ["gold", "sem"], ["sem", "teams"], ["gate", "alert", "f"], ["silver", "alert", "f"]]}};
+var tabs=document.getElementById('pcTabs'),canvas=document.getElementById('pcCanvas');
+function path(a,b){
+ var x1=a[3]+196,y1=a[4]+43,x2=b[3],y2=b[4]+43;
+ if(x2>=x1){var mx=(x1+x2)/2;return 'M'+x1+' '+y1+' H'+mx+' V'+y2+' H'+x2;}
+ var mx2=x1+26;return 'M'+x1+' '+y1+' H'+mx2+' V'+y2+' H'+x2;
 }
-function render(key){
-  cur=key;var d=DATA[key];
-  document.getElementById('plMasterName').textContent=d.master;
-  document.getElementById('plMasterSub').textContent=d.masterSub;
-  document.getElementById('plError').textContent=d.error;
-  document.getElementById('plNote').textContent=d.note;
-  document.getElementById('plMetrics').innerHTML=d.metrics.map(function(m){return '<span>'+m+'</span>'}).join('');
-  grid.innerHTML='';
-  d.cols.forEach(function(col,ci){
-    if(ci>0){var a=document.createElement('div');a.className='pl-arr';a.textContent='›';a.setAttribute('aria-hidden','true');grid.appendChild(a);}
-    var c=document.createElement('div');c.className='pl-col';
-    var lab=document.createElement('div');lab.className='pl-col-lab';lab.textContent=COLS[ci];c.appendChild(lab);
-    col.forEach(function(box){
-      var b=document.createElement('button');b.type='button';b.className='pl-box';
-      b.innerHTML='<span class="ic">'+box[0]+'</span><span><b></b><small></small></span>';
-      b.querySelector('b').textContent=box[1];b.querySelector('small').textContent=box[2];
-      b.addEventListener('click',function(){selectBox(b,box,COLS[ci])});
-      c.appendChild(b);
-    });
-    grid.appendChild(c);
-  });
-  var first=grid.querySelector('.pl-box');
-  if(first)first.click();
+function show(key){
+ var d=DATA[key],by={};
+ Array.prototype.forEach.call(tabs.children,function(b){b.className=b.dataset.k===key?'on':'';});
+ document.getElementById('pcMaster').innerHTML='<b>Master / schedule:</b> '+d.master;
+ document.getElementById('pcMetrics').innerHTML=d.metrics.map(function(m){return '<span>'+m+'</span>';}).join('');
+ d.cards.forEach(function(c){by[c[0]]=c;});
+ var svg='<svg viewBox="0 0 1400 640"><defs><marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#3E9B4F"/></marker><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 z" fill="#C0392B"/></marker></defs>';
+ d.edges.forEach(function(e){
+  var f=e[2]==='f';
+  svg+='<path d="'+path(by[e[0]],by[e[1]])+'" fill="none" stroke="'+(f?'#C0392B':'#3E9B4F')+'" stroke-width="1.8" '+(f?'stroke-dasharray="6 4"':'')+' marker-end="url(#'+(f?'ar':'ag')+')"/>';
+ });
+ svg+='</svg>';
+ canvas.innerHTML=svg;
+ d.cards.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='pc-card';
+  b.style.left=c[3]+'px';b.style.top=c[4]+'px';
+  b.innerHTML='<span class="pc-head"><span>'+c[1]+'</span><span class="pc-check">✓</span></span><span class="pc-body"><span class="pc-ic">'+(ICONS[c[1]]||'▦')+'</span><span class="pc-name">'+c[2]+'</span></span>';
+  b.onclick=function(){
+   Array.prototype.forEach.call(canvas.querySelectorAll('.pc-card'),function(x){x.classList.remove('on');});
+   b.classList.add('on');
+   document.getElementById('pcKick').textContent=c[1];
+   document.getElementById('pcTitle').textContent=c[2];
+   document.getElementById('pcBody').textContent=c[5];
+   document.getElementById('pcSay').textContent='“'+c[6]+'”';
+  };
+  canvas.appendChild(b);
+ });
+ var first=canvas.querySelector('.pc-card');if(first)first.click();
 }
-document.querySelectorAll('.pl-tab').forEach(function(t){
-  t.addEventListener('click',function(){
-    document.querySelectorAll('.pl-tab').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
-    t.classList.add('on');t.setAttribute('aria-selected','true');
-    render(t.getAttribute('data-pl'));
-  });
+Object.keys(DATA).forEach(function(k){
+ var b=document.createElement('button');b.type='button';b.textContent=DATA[k].tab;b.dataset.k=k;
+ b.onclick=function(){show(k);};tabs.appendChild(b);
 });
-render('unifirst');
+show('unifirst');
 })();
 </script>
+</section>
 <!-- ===== /Pipeline Lab ===== -->
 
 <section class="sec white" id="why" data-step="6" data-label="Why Protective — why hire me">
