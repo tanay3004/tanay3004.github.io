@@ -888,21 +888,21 @@ show('unifirst');
       </article>
     </div>
 
-    <h3 class="reveal" style="font-size:clamp(26px,4vw,40px);font-weight:880;letter-spacing:-.02em;margin:64px 0 6px">Four values, <span class="serif">four proofs.</span></h3>
-    <p class="lede reveal">Protective’s four core values, with an example from my work for each.</p>
+    <h3 class="reveal" style="font-size:clamp(26px,4vw,40px);font-weight:880;letter-spacing:-.02em;margin:64px 0 6px">Four values, <span class="serif">in my pipelines.</span></h3>
+    <p class="lede reveal">Protective’s four core values — and how each one shows up in the data pipelines I build.</p>
     <div class="values-grid">
       <article class="value reveal"><div class="vno">01</div>
         <h3>Do the Right Thing</h3>
-        <p>I identified a <b>Power BI row-level security design gap</b> and flagged it for remediation. Before the UniFirst cutover I audited SSIS packages and flagged <b>2 blocked loads</b> as a risk.</p></article>
+        <p>In my pipelines, checks come before publishing. Before the UniFirst cutover I audited the legacy SSIS packages and flagged <b>2 blocked loads</b> as a risk, and I identified a <b>Power BI row-level security design gap</b> and flagged it for remediation instead of letting it ship.</p></article>
       <article class="value reveal"><div class="vno">02</div>
         <h3>Serve People</h3>
-        <p>I mapped <b>12 KPIs</b> to their Fabric dependencies to <b>unblock 5 dashboards</b>, and documented OneLake entities as a shared reference for planning, reviews, and onboarding.</p></article>
+        <p>A pipeline is only useful if people can use what comes out of it. I traced <b>12 KPIs</b> back through their Fabric pipeline dependencies to <b>unblock 5 dashboards</b> people were waiting on, and documented the OneLake entities so the next engineer can follow the flow.</p></article>
       <article class="value reveal"><div class="vno">03</div>
         <h3>Build Trust</h3>
-        <p>At DHL I track <b>field-level discrepancies and exact-match accuracy</b> in extracted invoice data. At UniFirst I resolved <b>14 data issues</b>.</p></article>
+        <p>Trust comes from pipelines that check their own work. At DHL, extracted invoice fields are checked for <b>exact match</b>, with <b>field-level discrepancies</b> tracked and flagged for review. At UniFirst I resolved <b>14 data issues</b> end to end.</p></article>
       <article class="value reveal"><div class="vno">04</div>
         <h3>Aspire for Better</h3>
-        <p>My dimension pipelines cut runtime by <b>60%</b>, FactInvoiceLine processing by about <b>40%</b>, and I used Git CI/CD from dev to test. I do not have direct insurance experience yet, and I want to learn it properly from senior engineers.</p></article>
+        <p>I keep making pipelines faster and safer to change: dimension pipeline runtime cut by <b>60%</b>, FactInvoiceLine processing about <b>40%</b> faster, Git CI/CD from dev to test. I do not have direct insurance experience yet, and I want to learn it properly from senior engineers.</p></article>
     </div>
 
     <div class="jd reveal">
