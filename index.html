@@ -1319,16 +1319,15 @@ window.addEventListener("scroll", function(){
 </div>
 <script>
 (function(){
-  var KEY='portfolio-unlocked', HASH='4df975a5ba6c6b4a5f102b2fa621a3eef8374691f1935edd3ca1d9759e7e06b4';
+  var HASH='4df975a5ba6c6b4a5f102b2fa621a3eef8374691f1935edd3ca1d9759e7e06b4';
   var gate=document.getElementById('gate');
-  if(sessionStorage.getItem(KEY)==='1'){gate.remove();return;}
   document.documentElement.style.overflow='hidden';
   document.getElementById('gateForm').addEventListener('submit',async function(e){
     e.preventDefault();
     var v=document.getElementById('gatePw').value;
     var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
     var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    if(hex===HASH){sessionStorage.setItem(KEY,'1');gate.remove();document.documentElement.style.overflow='';}
+    if(hex===HASH){gate.remove();document.documentElement.style.overflow='';}
     else{document.getElementById('gateErr').textContent='Wrong password. Please try again.';}
   });
 })();
