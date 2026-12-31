@@ -790,38 +790,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
 
     
-    <div class="vf-protect" aria-label="Assumed Protective data flow inside a Microsoft Fabric workspace">
-      <div class="vf-stage"><div class="vf-box">Policy<small>source system</small></div><div class="vf-box">Claims<small>source system</small></div><div class="vf-box">Billing<small>source system</small></div></div>
-      <div class="vf-arrow" aria-hidden="true">→</div>
-      <div class="vf-workspace light"><span class="vf-ws-label">Microsoft Fabric workspace (assumed)</span>
-        <div class="vf-pipe">
-          <div class="vf-stage"><div class="vf-box">Data Factory pipelines<small>incremental ingest</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box hot">Lakehouse on OneLake<small>Delta tables · documented definitions</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box">Spark notebooks<small>transform + validation inside Fabric</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box hot">Power BI semantic model<small>Direct Lake · RLS reviewed</small></div></div>
-        </div>
-      </div>
-      <div class="vf-arrow" aria-hidden="true">→</div>
-      <div class="vf-stage"><div class="vf-box">Underwriting decisions</div><div class="vf-box">Claims decisions</div></div>
-    </div>
-    <p class="lede reveal">What I’d build with your team, my assumed shape from the role. Tell me where yours differs.</p>
-    <div class="goal-grid">
-      <article class="goal reveal">
-        <span class="lab">What the mission needs from data</span>
-        <h3>Underwriting and claims decisions need accurate, reliable, accessible data.</h3>
-        <p>Pipelines and reports the business can use with confidence.</p>
-      </article>
-      <div class="goal-arrow" aria-hidden="true">→</div>
-      <article class="goal mine reveal">
-        <span class="lab">How I align</span>
-        <h3>Operational data, checked and documented.</h3>
-        <p>DHL: invoice fields checked against labeled records. UniFirst: migration, KPI mapping, documentation.</p>
-      </article>
-    </div>
-
     <h3 class="reveal" style="font-size:clamp(26px,4vw,40px);font-weight:880;letter-spacing:-.02em;margin:64px 0 6px">Four values, <span class="serif">in my pipelines.</span></h3>
     <p class="lede reveal">Protective’s four core values, and how each one shows up in the data pipelines I build.</p>
     <div class="values-grid">
