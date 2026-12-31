@@ -169,6 +169,31 @@ h2.big .serif{color:var(--accent)}
 .tools-strip .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);font-weight:700;display:block;margin-bottom:9px}
 .tools-strip p{font-size:15px;line-height:1.7;color:#4a3e33;font-weight:550}
 
+
+/* unifirst canvas */
+.uf{max-width:980px;margin:34px auto 0}
+.uf-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.uf-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.uf-grid3,.uf-grid2{grid-template-columns:1fr}}
+.uf-box{background:#3a2b21;border:1.5px solid #5c4633;border-radius:16px;padding:22px 18px;text-align:center;color:#FAF5EC}
+.uf-box b{display:block;font-size:20px;line-height:1.25}
+.uf-box span{display:block;color:#D8C3A8;font-size:14px;margin-top:6px;line-height:1.45}
+.uf-num b{font-size:40px;letter-spacing:-.02em}
+.uf-label{text-align:center;letter-spacing:.22em;text-transform:uppercase;font-size:11px;color:#B08968;font-weight:800;margin:26px 0 12px}
+.uf-arrow{text-align:center;color:#B08968;font-size:26px;line-height:1;margin:14px 0}
+.uf-ws{border:2px solid #B08968;border-radius:24px;padding:28px 22px;background:#241a13}
+.uf-ws>h3{text-align:center;font-size:28px;color:#E9C79B;margin:0}
+.uf-ws>p{text-align:center;color:#D8C3A8;margin:8px 0 0}
+.uf-df{border:1.5px dashed #8a6a4d;border-radius:20px;padding:24px 18px;margin-top:24px}
+.uf-df>h4,.uf-layer>h4{text-align:center;font-size:22px;margin:0;color:#FAF5EC}
+.uf-df>p,.uf-layer>p{text-align:center;color:#D8C3A8;margin:7px 0 18px}
+.uf-layer{border:1.5px solid #8a6a4d;border-radius:20px;padding:24px 18px;margin-top:6px;background:#2E211A}
+.uf-layer.bronze{border-color:#B08968}.uf-layer.gold{border-color:#E9C79B;background:#3a2c1c}
+.uf-wide{background:#1d140f;border:1.5px solid #5c4633;border-radius:16px;padding:22px;text-align:center;color:#FAF5EC}
+.uf-wide b{display:block;font-size:21px}.uf-wide span{display:block;color:#D8C3A8;margin-top:6px;font-size:14.5px;line-height:1.5}
+.uf-ok{border-color:#7fae7a}.uf-bad{border-color:#c96a5e}
+.uf-small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#B08968;font-weight:800;text-align:center;margin-bottom:8px}
+
 /* periodic table */
 #periodicView{display:block}
 #periodicView.on{display:block}
@@ -580,25 +605,66 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <p class="eyebrow">About · Watch the data move</p>
     <h2 class="big">UniFirst, <span class="serif">drawn.</span></h2>
     <div class="vf-dots" aria-hidden="true"><span class="vf-dot" style="animation-delay:0s"></span><span class="vf-dot" style="animation-delay:1.2s"></span><span class="vf-dot bad" style="animation-delay:2.2s"></span><span class="vf-dot" style="animation-delay:3.4s"></span></div>
-    <div class="vf-pipe">
-      <div class="vf-stage"><div class="vf-box">SQL Server / SSIS<small>50+ EDW tables · legacy source</small></div><div class="vf-box">AS/400 + Oracle ERP<small>invoice data · legacy source</small></div></div>
-      <div class="vf-arrow" aria-hidden="true">→</div>
-      <div class="vf-workspace"><span class="vf-ws-label">Microsoft Fabric workspace</span>
-        <div class="vf-pipe">
-          <div class="vf-stage"><div class="vf-box">Data Factory pipelines<small>ingest + orchestrate inside Fabric</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box">Raw layer: Lakehouse on OneLake<small>all source data lands as-is</small></div><div class="vf-box">Bronze layer: cleaning<small>standardize · dedupe · type fixes</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box">Silver layer: dimension lane<small>SCD Type 1 / Type 2 logic here · DimCustomer · DimInvoice · DimWearer · DimProduct · DimRoute · DimEmployee · DimDate · DimAccount, 5 to 8 dimension pipelines I built from scratch</small></div><div class="vf-box">Silver layer: fact lane<small>conformed facts · FactInvoiceLine (3.77B rows, built from scratch, incremental watermark loads) · FactDelivery · FactPickup · FactRentalCharge · FactInventory · FactPayment · FactOrder (migration scope)</small></div><div class="vf-box check">✓ validation checks<small>bad data caught here</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box hot">Gold layer: final layer<small>star schema: facts join dimensions · connected to Power BI</small></div></div>
-          <div class="vf-arrow" aria-hidden="true">→</div>
-          <div class="vf-stage"><div class="vf-box hot">Power BI semantic model + reports<small>connected to the Gold layer · visualization · 12 KPIs · 5 dashboards</small></div></div>
-        </div>
-        <p class="vf-loop">↩ Raw → Bronze cleaning → Silver SCD Type 1/2 → Gold, notebooks write each layer back into the same Lakehouse, inside Microsoft Fabric</p>
+<div class="uf" aria-label="UniFirst Enterprise Data Warehouse Migration pipeline canvas">
+      <h3 style="text-align:center;font-size:30px;margin:10px 0 22px">Enterprise Data Warehouse Migration</h3>
+      <div class="uf-grid3">
+        <div class="uf-box uf-num"><b>16B+</b><span>Rows migrated<br>Team scope</span></div>
+        <div class="uf-box uf-num"><b>50+</b><span>EDW tables<br>Team scope</span></div>
+        <div class="uf-box uf-num"><b>3.77B</b><span>FactInvoiceLine<br>Individual contribution</span></div>
       </div>
+      <p class="uf-label">Legacy source systems</p>
+      <div class="uf-grid3">
+        <div class="uf-box"><b>SQL Server</b><span>Legacy EDW</span></div>
+        <div class="uf-box"><b>Oracle ERP</b><span>Invoice data</span></div>
+        <div class="uf-box"><b>AS/400</b><span>Invoice data</span></div>
+      </div>
+      <div class="uf-arrow">↓</div>
+      <div class="uf-ws">
+        <h3>Microsoft Fabric Workspace</h3><p>Unified analytics and data engineering platform</p>
+        <div class="uf-df">
+          <h4>Data Factory: Pipeline Canvas</h4><p>Orchestration · Activity dependencies · Scheduling</p>
+          <div class="uf-arrow">↓</div>
+          <div class="uf-grid2">
+            <div class="uf-box"><b>Historical Load</b><span>Initial full ingestion</span></div>
+            <div class="uf-box"><b>Incremental Load</b><span>Watermark based processing</span></div>
+          </div>
+          <div class="uf-arrow">↓</div>
+          <div class="uf-wide"><div class="uf-small">Ingestion activity</div><b>Copy Data → Raw Layer</b><span>Original source records stored in OneLake</span></div>
+          <div class="uf-arrow">↓</div>
+          <div class="uf-layer bronze">
+            <div class="uf-small">Fabric notebook activity</div><h4>Bronze Layer</h4><p>Spark SQL · Data cleaning · Transformations</p>
+            <div class="uf-grid3">
+              <div class="uf-box"><b>Schema checks</b><span>Data type conversion</span></div>
+              <div class="uf-box"><b>Null checks</b><span>Deduplication</span></div>
+              <div class="uf-box"><b>Business rules</b><span>Data validation</span></div>
+            </div>
+            <div style="height:14px"></div>
+            <div class="uf-grid2">
+              <div class="uf-box uf-ok"><b>✓ Valid data</b><span>Continue downstream</span></div>
+              <div class="uf-box uf-bad"><b>✕ Bad data</b><span>Flag for investigation</span></div>
+            </div>
+          </div>
+          <div class="uf-arrow">↓</div>
+          <div class="uf-layer">
+            <div class="uf-small">Fabric notebook activities</div><h4>Silver Layer</h4><p>Conformed dimensions and facts</p>
+            <div class="uf-grid2">
+              <div class="uf-box"><b>Dimension Pipelines</b><span>5 to 8 pipelines<br>SCD Type 1 and Type 2<br>Dimension tables</span></div>
+              <div class="uf-box"><b>Fact Pipeline</b><span>FactInvoiceLine<br>3.77B rows<br>Incremental processing</span></div>
+            </div>
+          </div>
+          <div class="uf-arrow">↓</div>
+          <div class="uf-layer gold">
+            <div class="uf-small">Fabric notebook activity</div><h4>Gold Layer</h4><p>Business ready data · Star schema<br>Fact and dimension relationships</p>
+          </div>
+          <div style="height:14px"></div>
+          <div class="uf-wide"><span>Storage: OneLake · Lakehouse · Delta tables<br>Processing: Fabric Notebooks · Apache Spark · Spark SQL</span></div>
+        </div>
+      </div>
+      <div class="uf-arrow">↓</div>
+      <div class="uf-wide"><b>Power BI Semantic Model</b><span>KPI mapping · Relationships · RLS requirements</span></div>
+      <div class="uf-arrow">↓</div>
+      <div class="uf-wide"><b>Power BI Dashboards</b><span>12 KPIs mapped · 5 business critical dashboards unblocked</span></div>
     </div>
-    <p class="vf-caption"><b>Medallion architecture inside Microsoft Fabric:</b> Raw lands as-is, Bronze cleans, Silver holds SCD Type 1/2 conformed dimensions and facts, Gold is the final layer connected to Power BI. The <b>red dot never reaches the report.</b> That’s the job.</p>
     <div class="vf-dhl">
       <p class="eyebrow">DHL · every hour</p>
       <div class="vf-dots" aria-hidden="true"><span class="vf-dot" style="animation-delay:.4s"></span><span class="vf-dot bad" style="animation-delay:1.8s"></span><span class="vf-dot" style="animation-delay:3s"></span></div>
