@@ -170,7 +170,7 @@ h2.big .serif{color:var(--accent)}
 .tools-strip p{font-size:15px;line-height:1.7;color:#4a3e33;font-weight:550}
 
 /* periodic table */
-#periodicView{display:none}
+#periodicView{display:block}
 #periodicView.on{display:block}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
 .filters button{background:var(--white);color:var(--ink);border:1.5px solid var(--line-l);border-radius:99px;padding:0 17px;font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:8px}
@@ -625,53 +625,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="sec paper" id="skills">
   <div class="wrap">
     
-    <h3 class="big reveal" style="font-size:clamp(30px,4vw,44px)">Skills, <span class="serif">in plain language.</span></h3>
-    <p class="lede reveal">Grouped by the work I do. Each area links to an example below. There is also a periodic-table view; <b>Protective core</b> highlights the skills closest to this role.</p>
+    <h3 class="big reveal" style="font-size:clamp(30px,4vw,44px)">Skills, <span class="serif">periodic table.</span></h3>
+    <p class="lede reveal"><b>Protective core</b> highlights the skills closest to this role. Click any skill to see where I used it.</p>
 
-    <div class="toggle" role="group" aria-label="Skills view">
-      <button type="button" id="viewPlain" aria-pressed="true">Plain list</button>
-      <button type="button" id="viewPeriodic" aria-pressed="false">Periodic table</button>
-    </div>
 
-    <div id="plainView">
-      <div class="cap-grid">
-        <article class="cap featured reveal">
-          <span class="cat">Technical capability</span><span class="no">01</span><span class="glyph" aria-hidden="true">●</span>
-          <h3>Data engineering</h3>
-          <p>Incremental ETL/ELT with watermarks, SCD handling on dimensions, orchestration, and performance work on large tables. I favour incremental, restartable loads where the source allows.</p>
-          <div class="chips"><span>Python</span><span>SQL</span><span>PySpark</span><span>ETL/ELT</span><span>Airflow</span><span>dbt</span></div>
-          <div class="practice"><a href="#case-fact">See it in practice →</a></div>
-        </article>
-        <article class="cap reveal">
-          <span class="cat">Technical capability</span><span class="no">02</span><span class="glyph" aria-hidden="true">◆</span>
-          <h3>Cloud data platforms</h3>
-          <p>Microsoft Fabric and OneLake at UniFirst, Azure Databricks at DHL and Accenture, and Git CI/CD promotion from dev to test.</p>
-          <div class="chips"><span>Microsoft Fabric</span><span>OneLake</span><span>Lakehouse</span><span>Azure Databricks</span><span>Delta Lake</span><span>Git CI/CD</span></div>
-          <div class="practice"><a href="#case-fabric">See it in practice →</a></div>
-        </article>
-        <article class="cap reveal">
-          <span class="cat">Technical capability</span><span class="no">03</span><span class="glyph" aria-hidden="true">▲</span>
-          <h3>Power BI &amp; validation</h3>
-          <p>KPI mapping back to Fabric dependencies, row-level security review, and field-level validation of extracted invoice data at DHL.</p>
-          <div class="chips"><span>Power BI</span><span>DAX</span><span>Row-Level Security</span><span>Data Validation</span><span>KPI mapping</span></div>
-          <div class="practice"><a href="#case-powerbi">See it in practice →</a></div>
-        </article>
-        <article class="cap reveal">
-          <span class="cat">Domain knowledge</span><span class="no">04</span><span class="glyph" aria-hidden="true">◎</span>
-          <h3>Operational data</h3>
-          <p>Customs data at DHL and invoice and EDW data at UniFirst. The checking and documentation habits from that work are relevant to underwriting and claims data.</p>
-          <div class="chips"><span>Customs data</span><span>Invoice data</span><span>EDW migration</span><span>Reconciliation</span><span>Documentation</span></div>
-          <div class="practice"><a href="#case-dhl">See it in practice →</a></div>
-        </article>
-      </div>
-      <div class="tools-strip reveal">
-        <span class="lab">Tools</span>
-        <p>Microsoft Fabric · Power BI · SQL (T-SQL, Spark SQL) · Python · PySpark · Azure Databricks · Delta Lake · OneLake · SQL Server · SSIS · Airflow · Snowflake · PostgreSQL · MySQL · dbt · Kafka · Git CI/CD · Azure Data Factory* · Semantic Models*</p>
-        <p style="margin-top:8px;font-size:13.5px;color:var(--grey)">* Working knowledge in my stack, my deepest hands-on proof is data pipelines across Fabric and Databricks + Power BI reporting, and I’ll say exactly that if asked.</p>
-      </div>
-    </div>
-
-    <div id="periodicView">
+    <div id="periodicView" class="on">
       <div class="filters" id="filters" role="group" aria-label="Filter skills by category"></div>
       <div class="pt-layout">
         <div>
@@ -684,154 +642,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
-
-<section class="sec paper" id="work">
-  <div class="wrap">
-    
-    <h3 class="big reveal" style="font-size:clamp(30px,4vw,44px)">Things I’ve <span class="serif">built.</span></h3>
-    <p class="lede reveal">Eight pieces of work, jobs, an internship, a university role, and one project. Each opens with the problem, my part in it, and the result.</p>
-
-    <article class="case dark open reveal" id="case-fabric">
-      <button class="case-head" type="button" aria-expanded="true">
-        <span class="no">01</span>
-        <span><span class="where">UniFirst · Headline</span><h3>The Fabric migration: 16B+ rows off SQL Server / SSIS</h3></span>
-        <span class="metric"><b>16B<em>+</em></b><span>rows migrated</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="UniFirst flow: legacy sources into one Microsoft Fabric workspace, pipelines, Lakehouse, notebooks, Power BI"><button type="button" class="node" data-tip="50+ EDW tables and 16B+ rows lived on SQL Server, loaded by SSIS packages I audited before cutover."><span class="t">Source</span><span class="v" style="display:block">SQL Server + SSIS</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="I personally built the dimension pipelines from scratch in Fabric, 5 to 8 of them, in Spark SQL."><span class="t">Transform</span><span class="v" style="display:block">Spark SQL dimension pipelines</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Tables live in the Lakehouse on OneLake inside Fabric, where notebooks transform them. I documented the entities as a shared reference."><span class="t">Platform</span><span class="v" style="display:block">Fabric Lakehouse · OneLake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Reporting moved onto Fabric. My dimension pipelines were built from scratch in Fabric."><span class="t">Decision</span><span class="v" style="display:block">Power BI</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> SQL Server / SSIS → Spark SQL dimensions → Fabric Lakehouse → Power BI.</p><div class="chart"><h4>Dimension pipelines: built from scratch</h4><p class="csub">New Fabric pipelines in Spark SQL, not a tuning of the legacy loads</p><div class="tiles"><div class="tile2"><b>16B+</b><span>rows in the migration I contributed to</span></div><div class="tile2"><b>50+</b><span>EDW tables in scope</span></div><div class="tile2"><b>5 to 8</b><span>dimension pipelines built from scratch by me</span></div><div class="tile2"><b>Spark SQL</b><span>transformation logic in Fabric</span></div></div></div>         <div class="case-rows">
-          <div class="r"><span class="lab">Problem</span><p>The enterprise data warehouse lived on SQL Server and SSIS, <b>50+ tables</b> reporting depended on, on a platform the business was moving away from.</p></div>
-          <div class="r"><span class="lab">Context</span><p>I was part of a team moving the EDW onto Microsoft Fabric while business reporting continued.</p></div>
-          <div class="r"><span class="lab">My contribution</span><p>I contributed to migrating <b>50+ EDW tables and 16B+ rows</b> into a Fabric Lakehouse. My own part was building <b>5 to 8 dimension pipelines from scratch</b> in Spark SQL, Git CI/CD promotion from dev to test, and OneLake documentation.</p></div>
-          <div class="r"><span class="lab">Design decisions</span><p>I audited <b>7 SSIS packages</b> before cutover and flagged <b>2 blocked loads</b> as a cutover risk. I also documented OneLake entities as a shared reference for planning, data-quality reviews, and onboarding.</p></div>
-          <div class="r"><span class="lab">Results</span><p>The dimension pipelines were <b>built from scratch in Fabric</b>, new pipelines, not a tuning of the old ones, and reporting moved onto Fabric.</p></div>
-        </div>
-        <div class="chips"><span>Microsoft Fabric</span><span>OneLake</span><span>SQL Server</span><span>SSIS</span><span>Git CI/CD</span><span>Power BI</span></div>
-        <div class="say"><q>At UniFirst I contributed to migrating over 16 billion rows and 50-plus tables from SQL Server and SSIS into a Fabric Lakehouse. I personally built the dimension pipelines from scratch in Fabric, five to eight of them, in Spark SQL.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-fact">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">02</span>
-        <span><span class="where">UniFirst</span><h3>FactInvoiceLine: a 3.77B-row fact pipeline</h3></span>
-        <span class="metric"><b>3.77B</b><span>rows · one fact table</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="FactInvoiceLine flow: AS/400 and Oracle ERP to Fabric fact table to reporting"><button type="button" class="node" data-tip="Invoice-line data sat across legacy AS/400 and Oracle ERP systems."><span class="t">Source</span><span class="v" style="display:block">AS/400 + Oracle ERP</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Watermark-based incremental loads move new and changed invoice lines. SCD Type 1/2 handling was on the related dimensions and history logic."><span class="t">Pipeline</span><span class="v" style="display:block">Incremental loads · watermarks</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="One fact table in Fabric holding 3.77 billion invoice lines."><span class="t">Model</span><span class="v" style="display:block">FactInvoiceLine · 3.77B rows</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Invoice reporting from the fact table and its dimensions."><span class="t">Decision</span><span class="v" style="display:block">Invoice reporting</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> AS/400 and Oracle ERP invoice lines, loaded incrementally by watermark into Fabric.</p><div class="chart"><h4>FactInvoiceLine: built from scratch</h4><p class="csub">Incremental watermark loads from AS/400 + Oracle ERP</p><div class="tiles"><div class="tile2"><b>211</b><span>tables profiled across Lakehouse/Warehouse</span></div><div class="tile2"><b>3.7 TB</b><span>profiled across those layers</span></div><div class="tile2"><b>3.77B</b><span>rows in the fact table</span></div><div class="tile2"><b>Watermark</b><span>incremental loads, new + changed lines</span></div></div></div>         <div class="case-rows">
-          <div class="r"><span class="lab">Problem</span><p>Invoice-line data sat across legacy <b>AS/400 and Oracle ERP</b> systems and needed to be brought into Fabric as one large fact table.</p></div>
-          <div class="r"><span class="lab">Context</span><p>Two legacy sources, changing records, and related dimensions whose history had to be handled with SCD Type 1/2 logic.</p></div>
-          <div class="r"><span class="lab">My contribution</span><p>I built the FactInvoiceLine pipeline <b>from scratch</b>, with <b>incremental watermark loads</b> from AS/400 + Oracle ERP. Separately, I profiled <b>211 tables / 3.7 TB</b> across the Lakehouse and Warehouse layers.</p></div>
-          <div class="r"><span class="lab">Design decisions</span><p>Load incrementally by watermark instead of reprocessing everything, and keep dimension history with SCD Type 1/2 where it is needed.</p></div>
-          <div class="r"><span class="lab">Results</span><p>A <b>3.77B-row</b> fact pipeline built from scratch, loaded <b>incrementally by watermark</b> so each run moves new and changed invoice lines.</p></div>
-        </div>
-        <div class="chips"><span>Microsoft Fabric</span><span>Data Modeling</span><span>SCD Type 1/2</span><span>Watermarks</span><span>AS/400</span><span>Oracle ERP</span></div>
-        <div class="say"><q>FactInvoiceLine is a 3.77-billion-row fact pipeline I built from scratch in Fabric, with incremental watermark loads from AS/400 and Oracle ERP. The SCD handling was on the related dimensions.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-dhl">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">03</span>
-        <span><span class="where">DHL Express · Current</span><h3>Customs data pipelines on Azure Databricks</h3></span>
-        <span class="metric"><b>Hourly</b><span>incremental loads</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="DHL flow: Azure Data Lake to Databricks to validation to Power BI"><button type="button" class="node" data-tip="Shipment tracking and commercial invoice data landing in Azure Data Lake."><span class="t">Source</span><span class="v" style="display:block">Azure Data Lake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Hourly incremental loads with historical backfill, on Azure Databricks with PySpark and Delta Lake."><span class="t">Pipeline</span><span class="v" style="display:block">Databricks · PySpark + Delta Lake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Python automation with Azure AI Document Intelligence extracts commercial invoice fields."><span class="t">Extraction</span><span class="v" style="display:block">Python + Azure AI Document Intelligence</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Extracted invoice fields checked against labeled records. Field-level discrepancies and exact-match accuracy tracked; mismatches flagged for review."><span class="t">Quality</span><span class="v" style="display:block">Validation workflows</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Four SQL tables/views served from the Databricks SQL warehouse; Power BI reads them for reporting."><span class="t">Tables/views</span><span class="v" style="display:block">4 Databricks SQL tables/views</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Customs clearance times and bottlenecks made visible in Power BI."><span class="t">Decision</span><span class="v" style="display:block">Power BI</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Hourly loads, invoice extraction, and field-level checks against labeled records.</p><div class="chart"><h4>DHL work at a glance</h4><p class="csub">Production facts from my current role</p><div class="tiles"><div class="tile2"><b>Hourly</b><span>incremental loads + historical backfill</span></div><div class="tile2"><b>4</b><span>Databricks SQL tables/views for Power BI</span></div><div class="tile2"><b>Exact-match</b><span>accuracy tracked field by field</span></div><div class="tile2"><b>Customs</b><span>clearance times &amp; bottlenecks in Power BI</span></div></div></div>
-        <div class="case-rows">
-          <div class="r"><span class="lab">Problem</span><p>Customs and invoice data has to be checked carefully, and new data arrives through the day.</p></div>
-          <div class="r"><span class="lab">Context</span><p>Hourly incremental loads for customs clearance and reporting, plus a historical backfill from Azure Data Lake.</p></div>
-          <div class="r"><span class="lab">My contribution</span><p>I build <b>hourly incremental pipelines</b> in Azure Databricks with PySpark and Delta Lake, and Python automation that uses Azure AI Document Intelligence to turn commercial invoices into structured customs entry drafts.</p></div>
-          <div class="r"><span class="lab">Design decisions</span><p>Extracted invoice fields are checked <b>exact-match against labeled records</b>. I track field-level discrepancies so mismatches can be reviewed and fixed before release.</p></div>
-          <div class="r"><span class="lab">Results</span><p>Four <b>Databricks SQL tables/views</b> feeding Power BI reporting on clearance times and bottlenecks.</p></div>
-        </div>
-        <div class="chips"><span>Azure Databricks</span><span>PySpark</span><span>Delta Lake</span><span>Python</span><span>Spark SQL</span><span>Power BI</span></div>
-        <div class="say"><q>At DHL I build hourly incremental pipelines on Azure Databricks with PySpark and Delta Lake. I also automated invoice extraction, and I check the extracted fields against labeled records, tracking exact-match accuracy field by field.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-powerbi">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">04</span>
-        <span><span class="where">UniFirst</span><h3>Power BI KPI mapping, and the RLS gap I caught</h3></span>
-        <span class="metric"><b>12 <em>KPIs</em></b><span>5 dashboards unblocked</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="Power BI flow: Fabric dependencies to KPI definitions to secured dashboards"><button type="button" class="node" data-tip="Traced which Fabric tables fed which KPIs after the migration."><span class="t">Trace</span><span class="v" style="display:block">Fabric table dependencies</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Mapped 12 KPIs to the Fabric tables and dependencies behind them."><span class="t">Map</span><span class="v" style="display:block">12 KPI definitions</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Reviewed who could see which rows and identified a row-level security design gap."><span class="t">Secure</span><span class="v" style="display:block">Row-level security review</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Five dashboards unblocked for stakeholders."><span class="t">Decision</span><span class="v" style="display:block">5 Power BI dashboards</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Map the KPI dependencies, then review who can see which rows.</p><div class="chart"><h4>Reporting work: by the numbers</h4><p class="csub">UniFirst Power BI release</p><div class="tiles"><div class="tile2"><b>12</b><span>KPIs mapped to Fabric dependencies</span></div><div class="tile2"><b>5</b><span>dashboards unblocked</span></div><div class="tile2"><b>14</b><span>data issues resolved</span></div><div class="tile2"><b>1 RLS gap</b><span>identified and flagged</span></div></div></div>
-        <div class="case-rows">
-          <div class="r"><span class="lab">Problem</span><p>After the migration, <b>12 KPIs</b> needed to be mapped to their Fabric dependencies, and <b>5 dashboards</b> were waiting on that work.</p></div>
-          <div class="r"><span class="lab">Context</span><p>Stakeholders needed the dashboards, and the KPI dependencies had to be clear before they could be used with confidence.</p></div>
-          <div class="r"><span class="lab">My contribution</span><p>I mapped <b>12 KPIs</b> to their Fabric dependencies. While reviewing the reporting layer, I identified a <b>row-level security design gap</b> and flagged it so remediation could be prioritized.</p></div>
-          <div class="r"><span class="lab">Design decisions</span><p>Write down where each KPI comes from, and check report access as part of the work.</p></div>
-          <div class="r"><span class="lab">Results</span><p><b>5 dashboards unblocked</b>, and the RLS design gap identified and flagged for remediation.</p></div>
-        </div>
-        <div class="chips"><span>Power BI</span><span>DAX</span><span>Row-Level Security</span><span>KPI mapping</span><span>Microsoft Fabric</span></div>
-        <div class="say"><q>After the Fabric migration I mapped 12 KPIs back to their Fabric dependencies, which unblocked 5 Power BI dashboards. I also identified a row-level security design gap and flagged it for remediation.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-accenture">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">05</span>
-        <span><span class="where">Accenture</span><h3>5M+ records a day, 55% faster, Ace Award</h3></span>
-        <span class="metric"><b>5M<em>+</em></b><span>records / day</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="Accenture flow: client sources to Airflow and Databricks to Redshift"><button type="button" class="node" data-tip="Operational client data arriving for daily processing."><span class="t">Source</span><span class="v" style="display:block">Client source systems</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Apache Airflow orchestration with Docker-based ingestion moving 5M+ records a day."><span class="t">Ingestion</span><span class="v" style="display:block">Airflow + Docker · 5M+ records/day</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="PySpark and Spark SQL models on Databricks with Delta Lake."><span class="t">Transform</span><span class="v" style="display:block">Databricks PySpark / Spark SQL + Delta</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Curated data loaded into Redshift for business reporting."><span class="t">Warehouse</span><span class="v" style="display:block">Amazon Redshift</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Configured AWS IAM access control and S3 encryption for 50 TB+ of client data."><span class="t">Security</span><span class="v" style="display:block">AWS IAM + S3 encryption</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Databricks optimization, Airflow/Docker ingestion, and Redshift loading.</p><div class="chart"><h4>Accenture impact: indexed</h4><p class="csub">Indexed: Before = 100 · lower is better</p><div class="bar-row"><span class="bl">Processing time · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Processing time · after (55% lower)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:45%"></span></span><span class="bv">45</span></div><div class="bar-row"><span class="bl">Manual effort · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Manual effort · after (40% cut)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:60%"></span></span><span class="bv">60</span></div><div class="tiles"><div class="tile2"><b>Ace Award</b><span>for Excellence, ETL automation</span></div><div class="tile2"><b>2 days → hours</b><span>deployment time</span></div><div class="tile2"><b>50 TB+</b><span>client data, IAM/S3 encryption configured</span></div><div class="tile2"><b>5M+</b><span>records processed / day</span></div></div></div>
-        <div class="case-rows">
-          <div class="r"><span class="lab">Problem</span><p>Daily pipelines moved <b>5M+ records</b> into Redshift, and processing time needed to come down.</p></div>
-          <div class="r"><span class="lab">Context</span><p>Consulting delivery in Pune, with Databricks processing, Airflow/Docker ingestion, and Redshift reporting.</p></div>
-          <div class="r"><span class="lab">My contribution</span><p>Two separate pieces of work: <b>Databricks/PySpark/Delta optimization</b>, and <b>Airflow + Docker ingestion</b> into Redshift. I also configured AWS IAM and S3 encryption.</p></div>
-          <div class="r"><span class="lab">Design decisions</span><p>Measure processing time before and after optimization, and keep ingestion containerized so deployment is repeatable.</p></div>
-          <div class="r"><span class="lab">Results</span><p>Processing time down <b>55%</b>. Deployment went from two days to hours and manual effort down <b>40%</b>. I received Accenture’s <b>Ace Award for Excellence</b> for ETL automation that improved reporting refresh reliability.</p></div>
-        </div>
-        <div class="chips"><span>Databricks</span><span>Airflow</span><span>Redshift</span><span>SQL</span><span>Python</span></div>
-        <div class="say"><q>At Accenture I worked on Databricks optimization that cut processing time by 55%, and on Airflow and Docker ingestion moving over 5 million records a day into Redshift. I received the Ace Award for Excellence for ETL automation.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-ipserlab">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">06</span>
-        <span><span class="where">IpserLab · Internship</span><h3>Inventory pipelines: report flagged about $140K of slow-moving stock</h3></span>
-        <span class="metric"><b>$140K</b><span>slow-moving inventory</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="IpserLab flow: GCP inventory to Python models to SQL Server to Power BI"><button type="button" class="node" data-tip="Warehouse inventory records from GCP, 1M+ records."><span class="t">Source</span><span class="v" style="display:block">Warehouse inventory records from GCP · 1M+</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Python and Pandas cleaned and transformed the inventory records into analysis-ready tables."><span class="t">Model</span><span class="v" style="display:block">Python / Pandas tables</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="SSIS packages moved modeled data into the reporting store."><span class="t">ETL</span><span class="v" style="display:block">SSIS ETL</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Modeled inventory data landed in SQL Server."><span class="t">Store</span><span class="v" style="display:block">SQL Server</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Power BI DAX reports flagged about $140K of slow-moving inventory."><span class="t">Decision</span><span class="v" style="display:block">Power BI · DAX reports</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> 1M+ inventory records cleaned, loaded, and reported in Power BI.</p><div class="chart"><h4>IpserLab impact: indexed</h4><p class="csub">Indexed: Before = 100 · lower is better</p><div class="bar-row"><span class="bl">Report prep · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Report prep · after (30% cut)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="bv">70</span></div><div class="bar-row"><span class="bl">Storage cost · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Storage cost · after (18% cut)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:82%"></span></span><span class="bv">82</span></div><div class="tiles"><div class="tile2"><b>~$140K</b><span>slow-moving inventory flagged in the report</span></div><div class="tile2"><b>5 hrs/week</b><span>manual prep eliminated</span></div><div class="tile2"><b>1M+</b><span>records processed</span></div></div></div>
-        <div class="case-rows"><div class="r"><span class="lab">Problem</span><p>Inventory data across <b>1M+ records</b> was slow to report on, and slow-moving stock was hiding in it.</p></div><div class="r"><span class="lab">My contribution</span><p>Cleaned and modeled <b>1M+ warehouse inventory records from GCP</b> with Python/Pandas, loaded through <b>SSIS into SQL Server</b>, and built <b>Power BI DAX</b> reports.</p></div><div class="r"><span class="lab">Results</span><p>The report flagged <b>about $140K of slow-moving inventory</b>. Report prep came down <b>30%</b>, storage cost <b>18%</b> through archiving, and <b>5 hours/week</b> of manual prep was eliminated.</p></div></div>
-        <div class="chips"><span>Python</span><span>Pandas</span><span>GCP</span><span>SSIS</span><span>SQL Server</span><span>Power BI</span><span>DAX</span></div>
-        <div class="say"><q>At IpserLab I cleaned over a million warehouse inventory records with Python and Pandas, loaded them through SSIS into SQL Server, and built Power BI reports. One report flagged about $140K of slow-moving inventory.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-northeastern">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">07</span>
-        <span><span class="where">Northeastern University</span><h3>Finance reporting and Workday workflows</h3></span>
-        <span class="metric"><b>30%</b><span>less reconciliation effort</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="Northeastern flow: Excel finance data to dbt and Snowflake to reporting"><button type="button" class="node" data-tip="Finance data maintained in Excel, refreshed by hand."><span class="t">Source</span><span class="v" style="display:block">Excel financial data</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="dbt ELT models turned Excel finance data into modeled tables."><span class="t">Transform</span><span class="v" style="display:block">dbt ELT models</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="Modeled finance data in Snowflake for reporting."><span class="t">Warehouse</span><span class="v" style="display:block">Snowflake</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Power Automate refreshed and validated weekly for 3+ teams."><span class="t">Automation</span><span class="v" style="display:block">Power Automate weekly refresh + validation</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Finance reporting teams could trust, documented in SharePoint."><span class="t">Decision</span><span class="v" style="display:block">Finance reporting · SharePoint docs</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Excel finance data into dbt models and Snowflake, refreshed weekly with Power Automate.</p><div class="chart"><h4>Northeastern impact: indexed</h4><p class="csub">Indexed: Before = 100 · lower is better</p><div class="bar-row"><span class="bl">Reconciliation effort · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Reconciliation effort · after (30% less)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="bv">70</span></div><div class="bar-row"><span class="bl">Onboarding time · before</span><span class="bar-track"><span class="bar-fill before" style="display:block;width:100%"></span></span><span class="bv">100</span></div><div class="bar-row"><span class="bl">Onboarding time · after</span><span class="bar-track"><span class="bar-fill" style="display:block;width:70%"></span></span><span class="bv">70</span></div><div class="tiles"><div class="tile2"><b>~$120K/yr</b><span>Workday pre-approval saving (separate work)</span></div><div class="tile2"><b>3+ teams</b><span>served by weekly refresh</span></div><div class="tile2"><b>Weekly</b><span>automated refresh + validation</span></div></div></div>
-        <div class="case-rows"><div class="r"><span class="lab">Problem</span><p>Finance reporting depended on <b>Excel data and manual reconciliation</b>, repeated every week.</p></div><div class="r"><span class="lab">My contribution</span><p>Two parts: <b>dbt ELT models into Snowflake</b> with a Power Automate weekly refresh and validation for <b>3+ teams</b>; and separately, <b>Workday purchase pre-approval workflows</b>. I documented the work in SharePoint.</p></div><div class="r"><span class="lab">Results</span><p><b>30% less</b> manual reconciliation effort and <b>30% faster onboarding</b> through documentation. The Workday pre-approval workflows were tied to about <b>$120K/year</b> in avoided unplanned spending.</p></div></div>
-        <div class="chips"><span>dbt</span><span>Snowflake</span><span>Power Automate</span><span>Excel</span><span>SharePoint</span><span>Data Validation</span></div>
-        <div class="say"><q>At Northeastern I moved Excel finance data into dbt models and Snowflake, with a weekly Power Automate refresh for three-plus teams. Separately, I worked on Workday pre-approval workflows tied to about $120K a year in avoided unplanned spending.</q></div>
-      </div>
-    </article>
-
-    <article class="case reveal" id="case-project">
-      <button class="case-head" type="button" aria-expanded="false">
-        <span class="no">08</span>
-        <span><span class="where">Project</span><h3>Streaming Product Review Pipeline</h3></span>
-        <span class="metric"><b>250K+</b><span>reviews streamed</span></span><span class="plus" aria-hidden="true">+</span>
-      </button>
-      <div class="case-body">
-        <div class="flow" aria-label="Project flow: Kafka reviews to sentiment analysis to Tableau"><button type="button" class="node hot" data-tip="Product reviews streamed through Kafka, 250K+ records."><span class="t">Stream</span><span class="v" style="display:block">Kafka · 250K+ records</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node hot" data-tip="PySpark processing with NLTK sentiment analysis on each review."><span class="t">Process</span><span class="v" style="display:block">PySpark + NLTK sentiment</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Enriched reviews stored in Delta Lake on S3."><span class="t">Store</span><span class="v" style="display:block">Delta Lake on S3</span></button><div class="arr" aria-hidden="true">→</div><button type="button" class="node" data-tip="Tableau KPIs across 10 product categories and 5 regions."><span class="t">Decision</span><span class="v" style="display:block">Tableau KPIs</span></button></div><p class="flow-note" aria-live="polite"><b>Tap a stage →</b> Streaming reviews in, sentiment KPIs out, by category and region.</p><div class="chart"><h4>Pipeline at a glance</h4><p class="csub">Project scale</p><div class="tiles"><div class="tile2"><b>250K+</b><span>review records streamed</span></div><div class="tile2"><b>10</b><span>product categories</span></div><div class="tile2"><b>5</b><span>regions in Tableau KPIs</span></div><div class="tile2"><b>Streaming</b><span>Kafka → sentiment → Tableau</span></div></div></div>
-        <div class="case-rows"><div class="r"><span class="lab">Problem</span><p>A project to process product reviews as they stream in and summarise sentiment by category and region.</p></div><div class="r"><span class="lab">My contribution</span><p>Built a <b>Kafka</b> streaming pipeline feeding <b>PySpark + NLTK</b> sentiment analysis into <b>Delta Lake on S3</b>.</p></div><div class="r"><span class="lab">Results</span><p><b>250K+ records</b> processed into <b>Tableau KPIs</b> across <b>10 categories and 5 regions</b>.</p></div></div>
-        <div class="chips"><span>Kafka</span><span>PySpark</span><span>NLTK</span><span>Delta Lake</span><span>Amazon S3</span><span>Tableau</span></div>
-        <div class="say"><q>My streaming project processed 250K-plus product reviews through Kafka, scored sentiment with PySpark and NLTK, stored them in Delta Lake on S3, and showed Tableau KPIs across 10 categories and 5 regions.</q></div>
-      </div>
-    </article>
-  </div>
-</section>
 
 
 <section class="sec white" id="journey">
@@ -1082,18 +892,6 @@ card.addEventListener("keydown", function(e){
   if (e.key==="Enter"||e.key===" "){ e.preventDefault(); card.classList.toggle("flipped"); }
 });
 
-/* skills toggle */
-var plain = document.getElementById("plainView"), periodic = document.getElementById("periodicView");
-var vP = document.getElementById("viewPlain"), vT = document.getElementById("viewPeriodic");
-function setView(showPeriodic){
-  plain.style.display = showPeriodic ? "none" : "";
-  periodic.classList.toggle("on", showPeriodic);
-  vP.setAttribute("aria-pressed", showPeriodic ? "false" : "true");
-  vT.setAttribute("aria-pressed", showPeriodic ? "true" : "false");
-}
-vP.addEventListener("click", function(){ setView(false); });
-vT.addEventListener("click", function(){ setView(true); });
-
 /* periodic table */
 var CATS = {
   core:{label:"Core for Protective",color:"#6f4e37"},
@@ -1265,14 +1063,6 @@ document.querySelectorAll(".case").forEach(function(cs){
   });
 });
 /* capability links open their case study */
-document.querySelectorAll('.practice a[href^="#case-"]').forEach(function(a){
-  a.addEventListener("click", function(){
-    var cs = document.querySelector(a.getAttribute("href"));
-    if (cs && !cs.classList.contains("open")){
-      cs.classList.add("open");
-      cs.querySelector(".case-head").setAttribute("aria-expanded","true");
-    }
-  });
 });
 
 
